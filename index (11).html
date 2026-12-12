@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المساعد الذكي «رِفْق» — العُدّة التفاعلية الدامجة | الأستاذة فاتن المنّاعي</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap');
+  :root {
+    --emerald-deep: #0b3b2d;
+    --emerald-mid: #145a44;
+    --emerald-light: #e8f5f0;
+    --gold: #d99b26;
+    --gold-light: #fef7e6;
+    --bg-cream: #f6f8f7;
+    --white: #ffffff;
+    --text-dark: #1a2e28;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 0 90px 0;
+    background-color: var(--bg-cream);
+    font-family: 'Tajawal', sans-serif;
+    color: var(--text-dark);
+    line-height: 1.8;
+  }
+  .container { max-width: 780px; margin: 0 auto; padding: 14px; }
+
+  .rifq-studio-card {
+    background: linear-gradient(165deg, #092c21 0%, #0f4433 100%);
+    color: var(--white);
+    border-radius: 24px;
+    padding: 24px 18px;
+    text-align: center;
+    border: 3px solid var(--gold);
+    box-shadow: 0 10px 25px rgba(9, 44, 33, 0.25);
+    margin-bottom: 22px;
+  }
+  .robot-badge {
+    width: 74px; height: 74px;
+    background: #145a44;
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+    margin: 0 auto 12px auto;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.3rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  .rifq-studio-card h1 {
+    color: #ffd54f;
+    font-size: 1.55rem;
+    margin: 4px 0 8px 0;
+    font-weight: 800;
+  }
+  .rifq-studio-card .subtitle {
+    color: #e0f2f1;
+    font-size: 0.98rem;
+    margin-bottom: 16px;
+  }
+  .studio-btn-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 340px;
+    margin: 0 auto 16px auto;
+  }
+  .s-btn {
+    border: none;
+    border-radius: 14px;
+    padding: 12px 18px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    transition: transform 0.15s;
+  }
+  .s-btn:active { transform: scale(0.97); }
+  .btn-orange { background: linear-gradient(135deg, #f57c00, #e65100); color: #fff; }
+  .btn-blue { background: linear-gradient(135deg, #0288d1, #01579b); color: #fff; }
+  .btn-yellow { background: linear-gradient(135deg, #ffb300, #f57c00); color: #1c1917; }
+  .btn-red { background: linear-gradient(135deg, #e53935, #b71c1c); color: #fff; }
+
+  .voice-selector-box {
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid var(--gold);
+    border-radius: 12px;
+    padding: 8px 12px;
+    max-width: 340px;
+    margin: 0 auto 14px auto;
+    font-size: 0.9rem;
+    color: #ffe082;
+  }
+  .voice-selector-box select {
+    width: 100%;
+    margin-top: 5px;
+    padding: 6px;
+    border-radius: 8px;
+    border: none;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+    background: #fff;
+    color: #092c21;
+  }
+
+  .amiri-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid #4db6ac;
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .amiri-box textarea {
+    width: 100%;
+    min-height: 95px;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-family: 'Amiri', serif;
+    font-size: 1.35rem;
+    line-height: 2;
+    text-align: center;
+    resize: vertical;
+    outline: none;
+  }
+  .author-tag {
+    margin-top: 14px;
+    font-size: 0.88rem;
+    color: #ffe082;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 10px;
+  }
+
+  .station-card {
+    background: var(--white);
+    border-radius: 22px;
+    overflow: hidden;
+    margin-bottom: 22px;
+    border: 2px solid #cfe0da;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  }
+  .station-header {
+    background: var(--emerald-deep);
+    color: var(--white);
+    padding: 16px 18px;
+    text-align: center;
+  }
+  .station-header h2 {
+    margin: 0 0 10px 0;
+    font-size: 1.25rem;
+    color: #ffffff;
+  }
+  .station-body { padding: 18px; }
+
+  .story-frame {
+    background: #fffdf7;
+    border: 2px solid #f0c975;
+    border-radius: 18px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .story-title {
+    font-family: 'Amiri', serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--emerald-deep);
+    margin: 0 0 10px 0;
+  }
+  .story-text {
+    font-family: 'Amiri', serif;
+    font-size: 1.42rem;
+    line-height: 2.3;
+    text-align: justify;
+    color: #1b2e28;
+    margin-top: 14px;
+  }
+  .vocab-chip {
+    background: #fef3c7;
+    border-bottom: 2px dashed #d97706;
+    color: #92400e;
+    font-weight: 700;
+    padding: 0 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .vocab-chip:hover { background: #f59e0b; color: #fff; }
+
+  .vocab-banner {
+    background: var(--emerald-light);
+    border: 2px solid var(--emerald-mid);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-top: 12px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: right;
+  }
+
+  .q-block {
+    background: #f8faf9;
+    border: 1.5px solid #d5e3de;
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .q-title {
+    font-weight: 800;
+    font-size: 1.06rem;
+    color: var(--emerald-deep);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .mini-speak {
+    background: #e65100;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .choices-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .choice-btn {
+    background: var(--white);
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 10px 14px;
+    text-align: right;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .choice-btn:hover { border-color: var(--emerald-mid); background: #f0fdf4; }
+  .choice-btn.right { background: #d1fae5; border-color: #059669; color: #065f46; }
+  .choice-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+  .feedback-msg {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.94rem;
+    display: none;
+  }
+  .feedback-msg.show-ok { display: block; background: #d1fae5; color: #065f46; }
+  .feedback-msg.show-err { display: block; background: #fee2e2; color: #991b1b; }
+
+  .path-green { background: #ecfdf5; border: 2px solid #10b981; border-radius: 16px; padding: 15px; margin-bottom: 14px; }
+  .path-yellow { background: #fffbeb; border: 2px solid #f59e0b; border-radius: 16px; padding: 15px; }
+  select.inline-sel {
+    padding: 6px 10px;
+    border: 2px solid #94a3b8;
+    border-radius: 8px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 700;
+  }
+
+  .bottom-dock {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: #092c21;
+    border-top: 3px solid var(--gold);
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    z-index: 1000;
+  }
+  .dock-btn {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .dock-status {
+    color: #ffd54f;
+    font-weight: 700;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="rifq-studio-card">
+    <div class="robot-badge">🤖</div>
+    <h1>المساعد الذكي «رِفْق» — الناطق الصوتي المباشر</h1>
+    <div class="subtitle">مرحباً بكم يا أبطال عَيْن مْزِيغ! اضغطوا على زر الصوت في أي فقرة أو سؤال لأقرأها لكم بالفصحى السليمة.</div>
+
+    <div class="voice-selector-box">
+      🎙️ <strong>نبرة صوت رِفْق الفصيح:</strong>
+      <select id="voiceSelect"></select>
+    </div>
+
+    <div class="studio-btn-stack">
+      <button class="s-btn btn-orange" onclick="speakRifq('مَرْحَباً بِكُمْ يَا أَبْطَالَ قِسْمِ السَّنَةِ السَّادِسَةِ بِمَدْرَسَةِ عَيْنِ مَزِيغَ! أَنَا رِفْقٌ، صَدِيقُكُمْ فِي الْقِرَاءَةِ وَالْكِتَابَةِ وَالْعُلُومِ. سَنَنْطَلِقُ مَعاً لِنَقْرَأَ، نَفْهَمَ، نَحْسُبَ، وَنُبْدِعَ بِاللُّغَاتِ الثَّلَاثِ.')">
+        🔊 ترحيب رِفْق
+      </button>
+      <button class="s-btn btn-blue" onclick="readFullStory()">
+        📖 قراءة النص كاملاً
+      </button>
+      <button class="s-btn btn-yellow" onclick="pauseRifq()">
+        ⏸ إيقاف مؤقت
+      </button>
+      <button class="s-btn btn-red" onclick="stopRifq()">
+        ⏹ إيقاف
+      </button>
+    </div>
+
+    <div class="amiri-box">
+      <textarea id="customReaderBox">مَرْحَباً بِكُمْ يَا أَبْطَالَ قِسْمِ السَّنَةِ السَّادِسَةِ بِمَدْرَسَةِ عَيْنِ مَزِيغَ! أَنَا «رِفْقٌ»، صَدِيقُكُمْ فِي الْقِرَاءَةِ وَالْكِتَابَةِ وَالْعُلُومِ.</textarea>
+    </div>
+    <button class="s-btn btn-orange" style="margin: 0 auto;" onclick="speakRifq(document.getElementById('customReaderBox').value)">
+      ▶ انطق النص المكتوب أعلاه
+    </button>
+
+    <div class="author-tag">
+      إعداد وتقديم: <strong>الأستاذة فاتن المنّاعي (Prof. Feten Mannai)</strong> • المدرسة الابتدائية عَيْن مْزِيغ – ولاية زغوان
+    </div>
+  </div>
+
+  <!-- 01 • القراءة الجهرية وشرح المفردات كلمة بكلمة -->
+  <div class="station-card">
+    <div class="station-header">
+      <h2>01 • القراءة الجهرية وشرح المفردات (البذرة)</h2>
+      <button class="s-btn btn-orange" style="margin:0 auto; padding:8px 16px; font-size:0.95rem;" onclick="readFullStory()">
+        🔊 استمع للنص كاملاً بصوت رِفْق
+      </button>
+    </div>
+    <div class="station-body">
+      <div class="story-frame">
+        <div class="story-title">رِحْلَةٌ عِلْمِيَّةٌ إِلَى نَبْعِ زَغْوَانَ</div>
+        <p style="font-size:0.9rem; color:#0b5d47; font-weight:700; margin:4px 0;">💡 اضغط على أي كلمة ملوّنة بالأصفر ليشرحها لك «رِفْق» كلمةً بكلمة:</p>
+
+        <div id="vocabBanner" class="vocab-banner">
+          <div><strong id="vbWord" style="color:#0b3b2d; font-size:1.1rem;"></strong>: <span id="vbDef"></span></div>
+          <button class="mini-speak" id="vbBtn">🔊 اسمع</button>
+        </div>
+
+        <div class="story-text">
+          فِي صَبَاحٍ رَبِيعِيٍّ مُشْرِقٍ، انْطَلَقَ التِّلْمِيذَانِ سَامِي وَسَلْمَى، تِلْمِيذَا السَّنَةِ السَّادِسَةِ بِالْمَدْرَسَةِ الابْتِدَائِيَّةِ عَيْنِ مَزِيغَ، فِي رِحْلَةٍ عِلْمِيَّةٍ لِاسْتِكْشَافِ سِرِّ نَبْعِ زَغْوَانَ <span class="vocab-chip" onclick="showWord('الْعَرِيقِ', 'الْقَدِيمُ وَالْأَصِيلُ ذُو التَّارِيخِ الطَّوِيلِ')">الْعَرِيقِ</span>. وَقَفَ الطِّفْلَانِ أَمَامَ مَعْبَدِ الْمِيَاهِ <span class="vocab-chip" onclick="showWord('الشَّامِخِ', 'الْمُرْتَفِعُ وَالْعَالِي الْبِنَاءِ')">الشَّامِخِ</span>، يَتَأَمَّلَانِ الْمِيَاهَ الْعَذْبَةَ <span class="vocab-chip" onclick="showWord('تَنْبَثِقُ بِغَزَارَةٍ', 'تَخْرُجُ وَتَتَدَفَّقُ بِكَثْرَةٍ وَقُوَّةٍ')">تَنْبَثِقُ بِغَزَارَةٍ</span> مِنْ صُخُورِ الْجَبَلِ.
+          <br>
+          أَخْرَجَتْ سَلْمَى دَفْتَرَ مُلَاحَظَاتِهَا وَقَالَتْ: «انْظُرْ يَا سَامِي، لَقَدْ تَعَلَّمْنَا فِي دَرْسِ الإِيقَاظِ الْعِلْمِيِّ أَنَّ هَذِهِ الْمِيَاهَ <span class="vocab-chip" onclick="showWord('الْجَوْفِيَّةَ', 'الْمِيَاهُ الْمَخْزُونَةُ فِي بَاطِنِ الْأَرْضِ وَبَيْنَ الصُّخُورِ')">الْجَوْفِيَّةَ</span> هِيَ ثَمَرَةُ دَوْرَةِ الْمَاءِ فِي الطَّبِيعَةِ: فَمِيَاهُ الْبَحْرِ تَتَبَخَّرُ، ثُمَّ <span class="vocab-chip" onclick="showWord('تَتَكَاثَفُ', 'تَتَجَمَّعُ وَتَتَحَوَّلُ مِنْ بُخَارٍ إِلَى قَطَرَاتِ مَاءٍ وَسُحُبٍ')">تَتَكَاثَفُ</span> سُحُباً، لِتَنْزِلَ مَطَراً <span class="vocab-chip" onclick="showWord('يَتَسَرَّبُ', 'يَنْفُذُ وَيَدْخُلُ بِبُطْءٍ عَبْرَ مَسَامِّ الصُّخُورِ')">يَتَسَرَّبُ</span> عَبْرَ صُخُورِ جَبَلِ زَغْوَانَ وَيُغَذِّي هَذَا النَّبْعَ».
+          <br>
+          أَجَابَ سَامِي مُبْتَسِماً وَهُوَ يُسَجِّلُ الأَرْقَامَ: «نَعَمْ يَا سَلْمَى، وَالْمُدْهِشُ أَنَّ هَذَا النَّبْعَ يَضُخُّ 150 لِتْراً فِي الدَّقِيقَةِ الْوَاحِدَةِ، وَقَدْ شَيَّدَ أَجْدَادُنَا <span class="vocab-chip" onclick="showWord('الْحَنَايَا', 'الْقَنَاطِرُ الْحَجَرِيَّةُ الضَّخْمَةُ الَّتِي بَنَاهَا أَجْدَادُنَا لِنَقْلِ الْمَاءِ نَحْوَ قَرْطَاجَ')">الْحَنَايَا</span> لِنَقْلِ هَذَا الْكَنْزِ الْمَائِيِّ مَسَافَةَ 132 كِيلُومِتْراً نَحْوَ قَرْطَاجَ، كَمَا نَسْتَفِيدُ مِنْهُ فِي مَدْرَسَتِنَا لِمَلْءِ الْخَزَّانِ ذِي سَعَةِ 4500 لِتْرٍ لِرَيِّ الْحَدِيقَةِ <span class="vocab-chip" onclick="showWord('بِعَقْلَانِيَّةٍ دُونَ إِسْرَافٍ', 'بِحِكْمَةٍ وَتَرْشِيدٍ وَدُونَ تَبْذِيرٍ لِلْمَاءِ')">بِعَقْلَانِيَّةٍ دُونَ إِسْرَافٍ</span>».
+          <br>
+          وَقَبْلَ الْعَوْدَةِ إِلَى قِسْمِ السَّنَةِ السَّادِسَةِ، <span class="vocab-chip" onclick="showWord('تَعَاهَدَ الصَّدِيقَانِ', 'اتَّفَقَا وَالْتَزَمَا بِوَعْدٍ مُشْتَرَكٍ')">تَعَاهَدَ الصَّدِيقَانِ</span> عَلَى نَشْرِ الْوَعْيِ بَيْنَ زُمَلَائِهِمَا لِحِمَايَةِ مِيَاهِ زَغْوَانَ مِنَ التَّلَوُّثِ وَالنُّفَايَاتِ، حَتَّى يَبْقَى <span class="vocab-chip" onclick="showWord('الشِّرْيَانُ الأَزْرَقُ', 'مَسَارُ الْمَاءِ الْعَذْبِ الَّذِي يَنْقُلُ الْحَيَاةَ مِنَ الْجَبَلِ إِلَى الْبَحْرِ')">الشِّرْيَانُ الأَزْرَقُ</span> نَقِيّاً يَرْبِطُ الْجَبَلَ بِالْبَحْرِ، وَيَهَبُ الْحَيَاةَ لِتُونُسَ جِيلاً بَعْدَ جِيلٍ.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 • الفهم والرصيد المعجمي -->
+  <div class="station-card">
+    <div class="station-header">
+      <h2>02 • الفهم والرصيد المعجمي (الجذور)</h2>
+      <button class="s-btn btn-orange" style="margin:0 auto; padding:7px 14px; font-size:0.9rem;" onclick="speakRifq('اِضْغَطْ عَلَى كُلِّ سُؤَالٍ وَاخْتَبِرْ فَهْمَكَ لِلْمُفْرَدَاتِ وَأَحْدَاثِ الرِّحْلَةِ الْعِلْمِيَّةِ!')">
+        🔊 تعليمة رِفْق
+      </button>
+    </div>
+    <div class="station-body">
+      <div class="q-block">
+        <div class="q-title">
+          <span>1. ما معنى عبارة «تَنْبَثِقُ بِغَزَارَةٍ» في النص؟</span>
+          <button class="mini-speak" onclick="speakRifq('مَا مَعْنَى عِبَارَةِ تَنْبَثِقُ بِغَزَارَةٍ فِي النَّصِّ؟')">🔊</button>
+        </div>
+        <div class="choices-grid">
+          <button class="choice-btn" onclick="answerMCQ(this, true, 'أَحْسَنْتَ أَيُّهَا الْبَطَلُ! تَنْبَثِقُ بِغَزَارَةٍ تَعْنِي تَخْرُجُ وَتَتَدَفَّقُ بِكَثْرَةٍ وَقُوَّةٍ.')">أ) تخرج وتتدفق بكثرة وقوة</button>
+          <button class="choice-btn" onclick="answerMCQ(this, false, 'حَاوِلْ مُجَدَّداً! الْمِيَاهُ فِي نَبْعِ زَغْوَانَ مُتَدَفِّقَةٌ وَلَيْسَتْ جَافَّةً.')">ب) تجفّ وتنقطع تماماً</button>
+          <button class="choice-btn" onclick="answerMCQ(this, false, 'لَيْسَ صَحِيحاً، اُنْقُرْ عَلَى الْكَلِمَةِ الصَّفْرَاءِ فِي النَّصِّ لِتَسْمَعَ شَرْحَهَا!')">ج) تتجمّد فوق الجبل</button>
+        </div>
+        <div class="feedback-msg"></div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">
+          <span>2. ما هي «الْحَنَايَا» التي شيّدها أجدادنا؟</span>
+          <button class="mini-speak" onclick="speakRifq('مَا هِيَ الْحَنَايَا الَّتِي شَيَّدَهَا أَجْدَادُنَا؟')">🔊</button>
+        </div>
+        <div class="choices-grid">
+          <button class="choice-btn" onclick="answerMCQ(this, false, 'فَكِّرْ جَيِّداً! الْحَنَايَا تَمْتَدُّ عَلَى الْيَابِسَةِ مَسَافَةَ مِئَةٍ وَاثْنَيْنِ وَثَلَاثِينَ كِيلُومِتْراً.')">أ) سفن خشبية كبيرة</button>
+          <button class="choice-btn" onclick="answerMCQ(this, true, 'رَائِعٌ أَيُّهَا الْبَطَلُ! الْحَنَايَا هِيَ قَنَاطِرُ حَجَرِيَّةٌ ضَخْمَةٌ لِنَقْلِ الْمَاءِ نَحْوَ قَرْطَاجَ.')">ب) قناطر حجرية ضخمة لنقل الماء نحو قرطاج</button>
+          <button class="choice-btn" onclick="answerMCQ(this, false, 'حَاوِلْ مَرَّةً أُخْرَى أَيُّهَا الْبَطَلُ!')">ج) أسوار حول المدرسة</button>
+        </div>
+        <div class="feedback-msg"></div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">
+          <span>3. أين وقف سامي وسلمى في بداية رحلتهما العلمية؟</span>
+          <button class="mini-speak" onclick="speakRifq('أَيْنَ وَقَفَ سَامِي وَسَلْمَى فِي بِدَايَةِ رِحْلَتِهِمَا الْعِلْمِيَّةِ؟')">🔊</button>
+        </div>
+        <div class="choices-grid">
+          <button class="choice-btn" onclick="answerMCQ(this, true, 'مُمْتَازٌ أَيُّهَا الْبَطَلُ! وَقَفَا أَمَامَ مَعْبَدِ الْمِيَاهِ الشَّامِخِ.')">أ) أمام معبد المياه الشامخ</button>
+          <button class="choice-btn" onclick="answerMCQ(this, false, 'تَلْمِيحُ رِفْقٍ: رَاجِعِ الْجُمْلَةَ الثَّانِيَةَ مِنَ النَّصِّ!')">ب) في ميناء قرطاج القديم</button>
+          <button class="choice-btn" onclick="answerMCQ(this, false, 'حَاوِلْ مَرَّةً أُخْرَى!')">ج) في ساحة المدرسة</button>
+        </div>
+        <div class="feedback-msg"></div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">
+          <span>4. ما العهد الذي قطعه الصديقان قبل العودة إلى قسم السنة السادسة؟</span>
+          <button class="mini-speak" onclick="speakRifq('مَا الْعَهْدُ الَّذِي قَطَعَهُ الصَّدِيقَانِ قَبْلَ الْعَوْدَةِ إِلَى قِسْمِ السَّنَةِ السَّادِسَةِ؟')">🔊</button>
+        </div>
+        <div class="choices-grid">
+          <button class="choice-btn" onclick="answerMCQ(this, false, 'رَاجِعِ الْفِقْرَةَ الْأَخِيرَةَ مِنَ النَّصِّ أَيُّهَا الْبَطَلُ!')">أ) جمع الحجارة من الجبل</button>
+          <button class="choice-btn" onclick="answerMCQ(this, true, 'إِجَابَةٌ ذَكِيَّةٌ وَصَحِيحَةٌ! تَعَاهَدَا عَلَى نَشْرِ الْوَعْيِ لِحِمَايَةِ مِيَاهِ زَغْوَانَ مِنَ التَّلَوُّثِ وَالنُّفَايَاتِ.')">ب) نشر الوعي لحماية مياه زغوان من التلوث والنفايات</button>
+        </div>
+        <div class="feedback-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 • الإنتاج الكتابي الدامج -->
+  <div class="station-card">
+    <div class="station-header">
+      <h2>03 • الإنتاج الكتابي الدامج (الساق)</h2>
+    </div>
+    <div class="station-body">
+      <div class="path-green">
+        <h3 style="margin-top:0; color:#065f46;">🟢 المستوى الأخضر (المسار الموجّه – أتعلم على وتيرتي)</h3>
+        <p style="line-height:2.3; font-weight:700;">
+          « وقف التلميذان أمام
+          <select id="g1" class="inline-sel"><option value="">...</option><option value="ok">معبد المياه الشامخ</option><option value="no">الكنز المائي</option></select>،
+          فشاهدَا المياه
+          <select id="g2" class="inline-sel"><option value="">...</option><option value="ok">العذبة النقية</option><option value="no">صخور الجبل</option></select>
+          تتدفّق من
+          <select id="g3" class="inline-sel"><option value="">...</option><option value="ok">صخور الجبل</option><option value="no">معبد المياه الشامخ</option></select>.
+          فقرّرا المحافظة على هذا
+          <select id="g4" class="inline-sel"><option value="">...</option><option value="ok">الكنز المائي</option><option value="no">العذبة النقية</option></select>
+          من التلوث. »
+        </p>
+        <button class="s-btn btn-orange" style="padding:8px 16px; font-size:0.92rem;" onclick="checkGreen()">✅ تثبّت من فقرتي واسمعها</button>
+        <div id="fbGreen" class="feedback-msg"></div>
+      </div>
+
+      <div class="path-yellow">
+        <h3 style="margin-top:0; color:#92400e;">🟡 المستوى الأصفر (المسار الإبداعي – التأليف الحر)</h3>
+        <p style="font-size:0.95rem; font-weight:700;">حرّر حواراً متخيّلاً (من 5 أسطر) يدور بين قطرة ماء من جبل زغوان وتلميذ ترك صنبور المدرسة مفتوحاً:</p>
+        <textarea id="studentStory" style="width:100%; min-height:85px; border-radius:10px; border:2px solid #f59e0b; padding:10px; font-family:'Tajawal',sans-serif; font-size:1rem;" placeholder="أيها الصديق، أنا قطرة ماء قطعت رحلة طويلة من أعالي جبل زغوان..."></textarea>
+        <button class="s-btn btn-orange" style="margin-top:8px; padding:8px 16px; font-size:0.92rem;" onclick="speakRifq(document.getElementById('studentStory').value || 'اُكْتُبْ حِوَارَكَ الْجَمِيلَ أَوَّلاً أَيُّهَا الْبَطَلُ لِأَقْرَأَهُ بِصَوْتِي!')">🔊 استمع لإنتاجي الكتابي بصوت رِفْق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 • جسور المعرفة -->
+  <div class="station-card">
+    <div class="station-header">
+      <h2>04 • جسور المعرفة (الرياضيات والإيقاظ العلمي)</h2>
+    </div>
+    <div class="station-body">
+      <div class="q-block">
+        <div class="q-title">
+          <span>🔢 رياضيات 1: يضخ نبع زغوان 150 لتراً في الدقيقة. كم يضخ في ساعة (60 دقيقة)؟</span>
+          <button class="mini-speak" onclick="speakRifq('يَضُخُّ نَبْعُ زَغْوَانَ مِئَةً وَخَمْسِينَ لِتْراً فِي الدَّقِيقَةِ. كَمْ يَضُخُّ فِي سَاعَةٍ كَامِلَةٍ أَيْ سِتِّينَ دَقِيقَةً؟')">🔊</button>
+        </div>
+        <div class="choices-grid">
+          <button class="choice-btn" onclick="answerMCQ(this, false, 'تَلْمِيحُ رِفْقٍ: اِضْرِبْ مِئَةً وَخَمْسِينَ فِي سِتِّينَ!')">أ) 900 لتر</button>
+          <button class="choice-btn" onclick="answerMCQ(this, true, 'عَبْقَرِيُّ الرِّيَاضِيَّاتِ أَيُّهَا الْبَطَلُ! مِئَةٌ وَخَمْسُونَ ضَرْبَ سِتِّينَ يُسَاوِي تِسْعَةَ آلَافِ لِتْرٍ فِي السَّاعَةِ.')">ب) 9000 لتر</button>
+          <button class="choice-btn" onclick="answerMCQ(this, false, 'حَاوِلْ مَرَّةً أُخْرَى أَيُّهَا الْبَطَلُ!')">ج) 6000 لتر</button>
+        </div>
+        <div class="feedback-msg"></div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">
+          <span>🔢 رياضيات 2: سعة خزان المدرسة 4500 لتر، استُعمل منه 60% لري الحديقة. كم بقي في الخزان؟</span>
+          <button class="mini-speak" onclick="speakRifq('سَعَةُ خَزَّانِ الْمَدْرَسَةِ أَرْبَعَةُ آلَافٍ وَخَمْسُمِئَةِ لِتْرٍ، اُسْتُعْمِلَ مِنْهُ سِتُّونَ بِالْمِئَةِ لِرَيِّ الْحَدِيقَةِ. كَمْ لِتْراً بَقِيَ فِي الْخَزَّانِ؟')">🔊</button>
+        </div>
+        <div class="choices-grid">
+          <button class="choice-btn" onclick="answerMCQ(this, false, 'أَلْفَانِ وَسَبْعُمِئَةِ لِتْرٍ هِيَ الْكَمِّيَّةُ الْمُسْتَهْلَكَةُ! اِطْرَحْهَا مِنْ أَرْبَعَةِ آلَافٍ وَخَمْسِمِئَةٍ لِتَجِدَ الْبَاقِي.')">أ) 2700 لتر</button>
+          <button class="choice-btn" onclick="answerMCQ(this, true, 'رَائِعٌ أَيُّهَا الْبَطَلُ! الْمُسْتَهْلَكُ أَلْفَانِ وَسَبْعُمِئَةِ لِتْرٍ، وَالْمُتَبَقِّي فِي الْخَزَّانِ أَلْفٌ وَثَمَانُمِئَةِ لِتْرٍ.')">ب) 1800 لتر</button>
+          <button class="choice-btn" onclick="answerMCQ(this, false, 'حَاوِلْ مُجَدَّداً!')">ج) 1500 لتر</button>
+        </div>
+        <div class="feedback-msg"></div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">
+          <span>🔬 إيقاظ علمي: ما هو الترتيب الصحيح لمراحل دورة الماء في الطبيعة؟</span>
+          <button class="mini-speak" onclick="speakRifq('مَا هُوَ التَّرْتِيبُ الصَّحِيحُ لِمَرَاحِلِ دَوْرَةِ الْمَاءِ فِي الطَّبِيعَةِ؟')">🔊</button>
+        </div>
+        <div class="choices-grid">
+          <button class="choice-btn" onclick="answerMCQ(this, true, 'أَحْسَنْتَ يَا عَالِمَ الْمُسْتَقْبَلِ! التَّبَخُّرُ، ثُمَّ التَّكَاثُفُ سُحُباً، فَالتَّسَاقُطُ مَطَراً، ثُمَّ التَّسَرُّبُ الْجَوْفِيُّ.')">أ) التبخر ⬅ التكاثف ⬅ التساقط ⬅ التسرب الجوفي</button>
+          <button class="choice-btn" onclick="answerMCQ(this, false, 'رَاجِعْ كَلَامَ سَلْمَى فِي الْفِقْرَةِ الثَّانِيَةِ مِنَ النَّصِّ!')">ب) التساقط ⬅ التبخر ⬅ التسرب ⬅ التكاثف</button>
+        </div>
+        <div class="feedback-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 • التفتح اللغوي -->
+  <div class="station-card">
+    <div class="station-header">
+      <h2>05 • التفتح اللغوي (Français & English)</h2>
+    </div>
+    <div class="station-body">
+      <div class="q-block" dir="ltr" style="text-align:left;">
+        <div class="q-title">
+          <span>🇫🇷 Français : Complète : « Pour garder notre eau ........, il faut ........ le robinet. »</span>
+        </div>
+        <div class="choices-grid" style="text-align:left;">
+          <button class="choice-btn" style="text-align:left;" onclick="answerMCQ(this, true, 'مُمْتَازٌ أَيُّهَا الْبَطَلُ! جُمْلَتُكَ الْفَرَنْسِيَّةُ صَحِيحَةٌ.')">A) propre / fermer</button>
+          <button class="choice-btn" style="text-align:left;" onclick="answerMCQ(this, false, 'حَاوِلْ مَرَّةً أُخْرَى فِي التَّمْرِينِ الْفَرَنْسِيِّ!')">B) fermer / propre</button>
+        </div>
+        <div class="feedback-msg" dir="rtl" style="text-align:right;"></div>
+      </div>
+
+      <div class="q-block" dir="ltr" style="text-align:left;">
+        <div class="q-title">
+          <span>🇬🇧 English : Choose the right action: « Turn off ........ »</span>
+        </div>
+        <div class="choices-grid" style="text-align:left;">
+          <button class="choice-btn" style="text-align:left;" onclick="answerMCQ(this, true, 'رَائِعٌ أَيُّهَا الْبَطَلُ! إِجَابَتُكَ بِالْإِنْجِلِيزِيَّةِ صَحِيحَةٌ.')">A) the tap</button>
+          <button class="choice-btn" style="text-align:left;" onclick="answerMCQ(this, false, 'حَاوِلْ مُجَدَّداً!')">B) rubbish in the water</button>
+        </div>
+        <div class="feedback-msg" dir="rtl" style="text-align:right;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 • تحدي الألعاب التفاعلية -->
+  <div class="station-card">
+    <div class="station-header">
+      <h2>06 • تحدّي الألعاب التفاعلية (الزهرة)</h2>
+    </div>
+    <div class="station-body">
+      <div class="q-block">
+        <div class="q-title">
+          <span>🎯 لعبة صواب أم خطأ: يضخ نبع زغوان 500 لتر في الدقيقة الواحدة.</span>
+          <button class="mini-speak" onclick="speakRifq('صَوَابٌ أَمْ خَطَأٌ: يَضُخُّ نَبْعُ زَغْوَانَ خَمْسَمِئَةِ لِتْرٍ فِي الدَّقِيقَةِ الْوَاحِدَةِ.')">🔊</button>
+        </div>
+        <div class="choices-grid">
+          <button class="choice-btn" onclick="answerMCQ(this, false, 'تَلْمِيحُ رِفْقٍ: رَاجِعِ الرَّقْمَ فِي الْفِقْرَةِ الثَّالِثَةِ؛ هَلْ هُوَ خَمْسُمِئَةٍ أَمْ مِئَةٌ وَخَمْسُونَ؟')">صواب</button>
+          <button class="choice-btn" onclick="answerMCQ(this, true, 'أَحْسَنْتَ أَيُّهَا الْبَطَلُ! الْإِجَابَةُ خَطَأٌ، لِأَنَّهُ يَضُخُّ مِئَةً وَخَمْسِينَ لِتْراً فِي الدَّقِيقَةِ الْوَاحِدَةِ.')">خطأ</button>
+        </div>
+        <div class="feedback-msg"></div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">
+          <span>🏆 لعبة الاختيار: المسافة التي تقطعها الحنايا نحو قرطاج هي:</span>
+          <button class="mini-speak" onclick="speakRifq('الْمَسَافَةُ الَّتِي تَقْطَعُهَا الْحَنَايَا نَحْوَ قَرْطَاجَ هِيَ: مِئَةُ كِيلُومِتْرٍ، أَمْ مِئَةٌ وَاثْنَانِ وَثَلَاثُونَ كِيلُومِتْراً، أَمْ مِئَةٌ وَخَمْسُونَ كِيلُومِتْراً؟')">🔊</button>
+        </div>
+        <div class="choices-grid">
+          <button class="choice-btn" onclick="answerMCQ(this, false, 'حَاوِلْ مُجَدَّداً!')">( أ ) 100 كم</button>
+          <button class="choice-btn" onclick="answerMCQ(this, true, 'مُمْتَازٌ أَيُّهَا الْبَطَلُ! مِئَةٌ وَاثْنَانِ وَثَلَاثُونَ كِيلُومِتْراً نَحْوَ قَرْطَاجَ.')">( ب ) 132 كم</button>
+          <button class="choice-btn" onclick="answerMCQ(this, false, 'مِئَةٌ وَخَمْسُونَ هُوَ تَدَفُّقُ الْمَاءِ فِي الدَّقِيقَةِ وَلَيْسَ الْمَسَافَةَ!')">( ج ) 150 كم</button>
+        </div>
+        <div class="feedback-msg"></div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">
+          <span>🏆 لعبة الأضداد: عكس كلمة «بِعَقْلَانِيَّةٍ» في النص هو:</span>
+          <button class="mini-speak" onclick="speakRifq('عَكْسُ كَلِمَةِ بِعَقْلَانِيَّةٍ فِي النَّصِّ هُوَ: بِتَرْشِيدٍ، أَمْ بِإِسْرَافٍ، أَمْ بِنَقَاءٍ؟')">🔊</button>
+        </div>
+        <div class="choices-grid">
+          <button class="choice-btn" onclick="answerMCQ(this, false, 'بِتَرْشِيدٍ هِيَ مُرَادِفُهَا وَلَيْسَتْ عَكْسَهَا!')">( أ ) بِتَرْشِيدٍ</button>
+          <button class="choice-btn" onclick="answerMCQ(this, true, 'أَحْسَنْتَ أَيُّهَا الْبَطَلُ! عَكْسُ الْعَقْلَانِيَّةِ هُوَ الْإِسْرَافُ.')">( ب ) بِإِسْرَافٍ</button>
+          <button class="choice-btn" onclick="answerMCQ(this, false, 'حَاوِلْ مَرَّةً أُخْرَى!')">( ج ) بِنَقَاءٍ</button>
+        </div>
+        <div class="feedback-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 07 • الأمان السيبراني والتتويج -->
+  <div class="station-card">
+    <div class="station-header">
+      <h2>07 • ميثاق الأمان السيبراني والتتويج (السنبلة)</h2>
+    </div>
+    <div class="station-body">
+      <div class="q-block">
+        <p><label><input type="checkbox" class="cy-chk" onchange="checkStars()"> <strong>1. الآلة مساعد وليست بديلاً:</strong> القصة من خيالي وصياغتي الذاتية.</label></p>
+        <p><label><input type="checkbox" class="cy-chk" onchange="checkStars()"> <strong>2. الخصوصية أولاً:</strong> لم أكتب اسمي الكامل أو عنوان منزلي لحماية بياناتي.</label></p>
+        <p><label><input type="checkbox" class="cy-chk" onchange="checkStars()"> <strong>3. التفكير النقدي:</strong> راجعت نصي إملائياً وتثبتُّ من صحة الأرقام قبل النشر.</label></p>
+      </div>
+      <div id="starResult" style="background:#fef3c7; border:2px solid #d97706; border-radius:14px; padding:14px; text-align:center; font-weight:800; color:#78350f;">
+        ضع علامة (✓) أمام قواعد الأمان الثلاث لتحصد نجوم التتويج الذهبية!
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- الشريط السفلي الثابت -->
+<div class="bottom-dock">
+  <button class="dock-btn btn-red" onclick="stopRifq()">⏹ إيقاف</button>
+  <button class="dock-btn btn-yellow" onclick="pauseRifq()">⏸ إيقاف مؤقت</button>
+  <div class="dock-status" id="dockStatus">🤖 رِفْق جاهز للقراءة...</div>
+</div>
+
+<script>
+  const fullStoryText = "رِحْلَةٌ عِلْمِيَّةٌ إِلَى نَبْعِ زَغْوَانَ. فِي صَبَاحٍ رَبِيعِيٍّ مُشْرِقٍ، انْطَلَقَ التِّلْمِيذَانِ سَامِي وَسَلْمَى، تِلْمِيذَا السَّنَةِ السَّادِسَةِ بِالْمَدْرَسَةِ الابْتِدَائِيَّةِ عَيْنِ مَزِيغَ، فِي رِحْلَةٍ عِلْمِيَّةٍ لِاسْتِكْشَافِ سِرِّ نَبْعِ زَغْوَانَ الْعَرِيقِ. وَقَفَ الطِّفْلَانِ أَمَامَ مَعْبَدِ الْمِيَاهِ الشَّامِخِ، يَتَأَمَّلَانِ الْمِيَاهَ الْعَذْبَةَ تَنْبَثِقُ بِغَزَارَةٍ مِنْ صُخُورِ الْجَبَلِ. أَخْرَجَتْ سَلْمَى دَفْتَرَ مُلَاحَظَاتِهَا وَقَالَتْ: انْظُرْ يَا سَامِي، لَقَدْ تَعَلَّمْنَا فِي دَرْسِ الإِيقَاظِ الْعِلْمِيِّ أَنَّ هَذِهِ الْمِيَاهَ الْجَوْفِيَّةَ هِيَ ثَمَرَةُ دَوْرَةِ الْمَاءِ فِي الطَّبِيعَةِ: فَمِيَاهُ الْبَحْرِ تَتَبَخَّرُ، ثُمَّ تَتَكَاثَفُ سُحُباً، لِتَنْزِلَ مَطَراً يَتَسَرَّبُ عَبْرَ صُخُورِ جَبَلِ زَغْوَانَ وَيُغَذِّي هَذَا النَّبْعَ. أَجَابَ سَامِي مُبْتَسِماً وَهُوَ يُسَجِّلُ الأَرْقَامَ: نَعَمْ يَا سَلْمَى، وَالْمُدْهِشُ أَنَّ هَذَا النَّبْعَ يَضُخُّ مِئَةً وَخَمْسِينَ لِتْراً فِي الدَّقِيقَةِ الْوَاحِدَةِ، وَقَدْ شَيَّدَ أَجْدَادُنَا الْحَنَايَا لِنَقْلِ هَذَا الْكَنْزِ الْمَائِيِّ مَسَافَةَ مِئَةٍ وَاثْنَيْنِ وَثَلَاثِينَ كِيلُومِتْراً نَحْوَ قَرْطَاجَ، كَمَا نَسْتَفِيدُ مِنْهُ فِي مَدْرَسَتِنَا لِمَلْءِ الْخَزَّانِ ذِي سَعَةِ أَرْبَعَةِ آلَافٍ وَخَمْسِمِئَةِ لِتْرٍ لِرَيِّ الْحَدِيقَةِ بِعَقْلَانِيَّةٍ دُونَ إِسْرَافٍ. وَقَبْلَ الْعَوْدَةِ إِلَى قِسْمِ السَّنَةِ السَّادِسَةِ، تَعَاهَدَ الصَّدِيقَانِ عَلَى نَشْرِ الْوَعْيِ بَيْنَ زُمَلَائِهِمَا لِحِمَايَةِ مِيَاهِ زَغْوَانَ مِنَ التَّلَوُّثِ وَالنُّفَايَاتِ، حَتَّى يَبْقَى الشِّرْيَانُ الأَزْرَقُ نَقِيّاً يَرْبِطُ الْجَبَلَ بِالْبَحْرِ، وَيَهَبُ الْحَيَاةَ لِتُونُسَ جِيلاً بَعْدَ جِيلٍ.";
+
+  let availableArabicVoices = [];
+
+  function loadArabicVoices() {
+    const all = window.speechSynthesis.getVoices();
+    availableArabicVoices = all.filter(v => v.lang.toLowerCase().startsWith('ar'));
+    const sel = document.getElementById('voiceSelect');
+    sel.innerHTML = '';
+    if (availableArabicVoices.length === 0) {
+      const opt = document.createElement('option');
+      opt.text = "الصوت العربي الفصيح (ar-SA)";
+      sel.add(opt);
+    } else {
+      availableArabicVoices.sort((a, b) => {
+        const score = v => (v.lang.includes('SA') || v.lang.includes('EG') ? 3 : 0) + (v.name.includes('Google') ? 2 : 0);
+        return score(b) - score(a);
+      });
+      availableArabicVoices.forEach((v, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.text = (idx === 0 ? "⭐ " : "") + v.name + " (" + v.lang + ")";
+        sel.add(opt);
+      });
+    }
+  }
+
+  function fixArabicPronunciation(text) {
+    return text
+      .replace(/عَيْنِ مَزِيغَ/g, "عَيْنْ مْزِيغْ")
+      .replace(/عين مزيغ/g, "عَيْنْ مْزِيغْ")
+      .replace(/يَا بَطَلُ/g, "أَيُّهَا الْبَطَلُ")
+      .replace(/يا بطل/g, "أَيُّهَا الْبَطَلُ")
+      .replace(/إِلَى الْقِسْمِ/g, "إِلَى قِسْمِ السَّنَةِ السَّادِسَةِ")
+      .replace(/إلى القسم/g, "إِلَى قِسْمِ السَّنَةِ السَّادِسَةِ")
+      .replace(/رِفْق/g, "رِفْقٌ");
+  }
+
+  function speakRifq(text) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    document.getElementById('dockStatus').innerText = "🎙️ رِفْق يتحدث بالفصحى...";
+    const utter = new SpeechSynthesisUtterance(fixArabicPronunciation(text));
+    utter.lang = 'ar-SA';
+    utter.pitch = 0.88;
+    utter.rate = 0.86;
+    const selIdx = document.getElementById('voiceSelect').value;
+    if (availableArabicVoices[selIdx]) {
+      utter.voice = availableArabicVoices[selIdx];
+    }
+    utter.onend = () => { document.getElementById('dockStatus').innerText = "🤖 رِفْق جاهز للقراءة..."; };
+    window.speechSynthesis.speak(utter);
+  }
+
+  function readFullStory() {
+    speakRifq(fullStoryText);
+  }
+
+  function pauseRifq() {
+    if (window.speechSynthesis.speaking) {
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+        document.getElementById('dockStatus').innerText = "🎙️ رِفْق يواصل القراءة...";
+      } else {
+        window.speechSynthesis.pause();
+        document.getElementById('dockStatus').innerText = "⏸ تم الإيقاف المؤقت";
+      }
+    }
+  }
+
+  function stopRifq() {
+    window.speechSynthesis.cancel();
+    document.getElementById('dockStatus').innerText = "🤖 رِفْق جاهز للقراءة...";
+  }
+
+  function showWord(word, def) {
+    const banner = document.getElementById('vocabBanner');
+    document.getElementById('vbWord').innerText = word;
+    document.getElementById('vbDef').innerText = def;
+    banner.style.display = 'flex';
+    const msg = "كَلِمَةُ " + word + "، مَعْنَاهَا: " + def;
+    document.getElementById('vbBtn').onclick = () => speakRifq(msg);
+    speakRifq(msg);
+  }
+
+  function answerMCQ(btn, isRight, feedbackText) {
+    const block = btn.closest('.q-block');
+    block.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('right', 'wrong'));
+    btn.classList.add(isRight ? 'right' : 'wrong');
+    const fb = block.querySelector('.feedback-msg');
+    fb.className = isRight ? 'feedback-msg show-ok' : 'feedback-msg show-err';
+    fb.innerText = (isRight ? '✅ ' : '💡 ') + feedbackText;
+    speakRifq(feedbackText);
+  }
+
+  function checkGreen() {
+    const ok = ['g1','g2','g3','g4'].every(id => document.getElementById(id).value === 'ok');
+    const fb = document.getElementById('fbGreen');
+    if (ok) {
+      fb.className = 'feedback-msg show-ok';
+      fb.innerText = '✅ فقرة رائعة! وقف التلميذان أمام معبد المياه الشامخ، فشاهدا المياه العذبة النقية تتدفق من صخور الجبل. فقررا المحافظة على هذا الكنز المائي من التلوث.';
+      speakRifq('أَحْسَنْتَ أَيُّهَا الْبَطَلُ! وَقَفَ التِّلْمِيذَانِ أَمَامَ مَعْبَدِ الْمِيَاهِ الشَّامِخِ، فَشَاهَدَا الْمِيَاهَ الْعَذْبَةَ النَّقِيَّةَ تَتَدَفَّقُ مِنْ صُخُورِ الْجَبَلِ. فَقَرَّرَا الْمُحَافَظَةَ عَلَى هَذَا الْكَنْزِ الْمَائِيِّ مِنَ التَّلَوُّثِ.');
+    } else {
+      fb.className = 'feedback-msg show-err';
+      fb.innerText = '💡 أعد قراءة الفقرة وتثبّت من ترتيب العبارات الذهبية!';
+      speakRifq('أَعِدْ قِرَاءَةَ الْفِقْرَةِ وَتَثَبَّتْ مِنْ تَرْتِيبِ الْعِبَارَاتِ الذَّهَبِيَّةِ.');
+    }
+  }
+
+  function checkStars() {
+    const n = document.querySelectorAll('.cy-chk:checked').length;
+    const res = document.getElementById('starResult');
+    if (n === 3) {
+      res.innerText = '⭐⭐⭐ مبارك لكم يا أبطال مدرسة عَيْن مْزِيغ! حصدتم 3 نجوم ذهبية في الأمان السيبراني والتفوق الدراسي! ⭐⭐⭐';
+      speakRifq('مُبَارَكٌ لَكُمْ يَا أَبْطَالَ مَدْرَسَةِ عَيْنِ مَزِيغَ! حَصَدْتُمْ ثَلَاثَ نُجُومٍ ذَهَبِيَّةٍ فِي الْأَمَانِ السِّيبْرَانِيِّ وَالتَّفَوُّقِ الدِّرَاسِيِّ!');
+    } else {
+      res.innerText = 'حصدتَ ' + n + ' من 3 نجوم ذهبية — أكمل قواعد الأمان الثلاث!';
+    }
+  }
+
+  window.speechSynthesis.onvoiceschanged = loadArabicVoices;
+  loadArabicVoices();
+</script>
+</body>
+</html>
