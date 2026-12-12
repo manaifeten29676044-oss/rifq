@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الدليل التفاعلي الرقمي • رِحْلَةٌ عِلْمِيَّةٌ إِلَى نَبْعِ زَغْوَانَ</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Cairo', sans-serif; background: #f1f5f9; color: #1e293b; line-height: 1.7; padding: 12px 12px 110px 12px; }
+  .wrapper { max-width: 960px; margin: 0 auto; background: #ffffff; border-radius: 24px; box-shadow: 0 15px 40px rgba(15, 76, 58, 0.12); overflow: hidden; border: 2px solid #cbd5e1; }
+  
+  /* الهيدر */
+  .hero { background: linear-gradient(135deg, #0f4c3a 0%, #1b6b52 100%); color: #ffffff; padding: 32px 22px; text-align: center; }
+  .pill { display: inline-block; background: #eab308; color: #0f172a; font-weight: 800; padding: 6px 18px; border-radius: 50px; font-size: 0.9rem; margin-bottom: 12px; }
+  .hero h1 { font-family: 'Amiri', serif; font-size: 2.3rem; margin-bottom: 8px; }
+  .hero p { font-size: 1.05rem; color: #e2e8f0; }
+  .meta-bar { background: #093528; color: #fde047; padding: 12px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.92rem; font-weight: 700; }
+
+  /* صندوق الناطق الصوتي المدمج */
+  .rifq-player-box { background: linear-gradient(135deg, #0b221b 0%, #112a22 100%); color: #ffffff; border: 3px solid #eab308; border-radius: 20px; margin: 20px; padding: 20px; box-shadow: 0 12px 28px rgba(9, 53, 40, 0.25); }
+  .rifq-top { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; margin-bottom: 14px; }
+  .avatar { width: 72px; height: 72px; background: linear-gradient(135deg, #10b981, #047857); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.4rem; border: 3px solid #eab308; flex-shrink: 0; }
+  .avatar.speaking { animation: pulse 0.7s infinite alternate; border-color: #f97316; box-shadow: 0 0 20px #f97316; }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.09); } }
+  .rifq-speech { flex: 1; min-width: 220px; }
+  .rifq-speech h2 { color: #fde047; font-size: 1.2rem; margin-bottom: 4px; }
+  .rifq-speech p { color: #a7f3d0; font-size: 0.95rem; font-weight: 600; }
+  
+  .player-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .btn-audio { border: none; padding: 11px 18px; border-radius: 12px; font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 0.95rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.2s; }
+  .btn-play { background: #ea580c; color: #ffffff; box-shadow: 0 4px 12px rgba(234,88,12,0.4); }
+  .btn-pause { background: #eab308; color: #0f172a; }
+  .btn-stop { background: #dc2626; color: #ffffff; }
+  .btn-audio:active { transform: scale(0.96); }
+
+  .custom-reader { margin-top: 10px; }
+  .custom-reader textarea { width: 100%; background: #093528; color: #ffffff; border: 1.5px solid #34d399; border-radius: 12px; padding: 10px 14px; font-family: 'Amiri', serif; font-size: 1.2rem; line-height: 1.8; min-height: 85px; resize: vertical; }
+  .voice-sliders { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 8px; font-size: 0.85rem; color: #cbd5e1; }
+
+  /* أقسام الدرس */
+  .section { padding: 5px 22px 25px; }
+  .sec-header { background: #0f4c3a; color: #ffffff; padding: 12px 18px; border-radius: 14px; font-size: 1.12rem; font-weight: 800; margin: 22px 0 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .sec-listen-btn { background: #ea580c; color: #ffffff; border: none; font-family: 'Cairo', sans-serif; font-size: 0.88rem; font-weight: 800; padding: 7px 14px; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 3px 8px rgba(0,0,0,0.2); }
+  .sec-listen-btn:hover { background: #f97316; }
+
+  /* بطاقة النص */
+  .story-card { background: #fefce8; border: 2px solid #fde047; border-radius: 18px; padding: 22px; }
+  .story-top-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; border-bottom: 2px dashed #eab308; padding-bottom: 12px; }
+  .story-top-actions h3 { font-family: 'Amiri', serif; font-size: 1.65rem; color: #0f4c3a; }
+  .para-block { background: #ffffff; border: 1.5px solid #fde68a; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; position: relative; transition: 0.2s; }
+  .para-block.active-para { border-color: #ea580c; background: #fff7ed; box-shadow: 0 4px 15px rgba(234, 88, 12, 0.15); }
+  .para-block p { font-family: 'Amiri', serif; font-size: 1.38rem; line-height: 2.1; color: #0f172a; text-align: justify; }
+  .para-btn { background: #0f4c3a; color: #fde047; border: none; padding: 5px 12px; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 0.82rem; font-weight: 700; cursor: pointer; margin-top: 8px; display: inline-flex; align-items: center; gap: 5px; }
+
+  /* الشبكة والبطاقات */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 18px; }
+  .box h4 { color: #0f4c3a; font-size: 1.08rem; margin-bottom: 10px; border-bottom: 2px solid #eab308; padding-bottom: 6px; }
+  .box ul { list-style: none; }
+  .box li { margin-bottom: 8px; font-size: 0.96rem; }
+  .green-box { background: #f0fdf4; border-color: #86efac; }
+  .amber-box { background: #fffbeb; border-color: #fcd34d; }
+
+  /* شريط تحكم عائم أسفل الشاشة أثناء القراءة */
+  .floating-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #093528; border-top: 3px solid #eab308; padding: 10px 16px; display: flex; justify-content: center; align-items: center; gap: 12px; z-index: 999; box-shadow: 0 -5px 20px rgba(0,0,0,0.3); }
+  .floating-status { color: #fde047; font-size: 0.9rem; font-weight: 700; max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .footer { background: #0f4c3a; color: #e2e8f0; text-align: center; padding: 22px; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+  <!-- الترويسة -->
+  <div class="hero">
+    <div class="pill">الدرس التفاعلي الرقمي • السنة السادسة ابتدائي</div>
+    <h1>رِحْلَةٌ عِلْمِيَّةٌ إِلَى نَبْعِ زَغْوَانَ</h1>
+    <p>تعلّم تفاعلي دامج برفقة المساعد الذكي «رِفْق» وكراس «أتعلم على وتيرتي»</p>
+  </div>
+
+  <div class="meta-bar">
+    <span>إعداد وتقديم: الأستاذة فاتن المنّاعي (Prof. Feten Mannai)</span>
+    <span>المدرسة الابتدائية عين مزيغ – ولاية زغوان (الجمهورية التونسية)</span>
+  </div>
+
+  <!-- مشغل الصوت المدمج لـ رِفْق -->
+  <div class="rifq-player-box" id="rifqBox">
+    <div class="rifq-top">
+      <div class="avatar" id="avatar">🤖</div>
+      <div class="rifq-speech">
+        <h2>المساعد الذكي «رِفْق» — الناطق الصوتي المباشر</h2>
+        <p id="statusText">مرحباً بكم يا أبطال عين مزيغ! اضغطوا على زر الصوت في أي فقرة أو محطة لأقرأها لكم فوراً.</p>
+      </div>
+    </div>
+
+    <div class="player-controls">
+      <button class="btn-audio btn-play" onclick="speakPreset(0)">🔊 ترحيب رِفْق</button>
+      <button class="btn-audio btn-play" style="background:#0284c7;" onclick="speakPreset(1)">📖 قراءة النص كاملاً</button>
+      <button class="btn-audio btn-pause" onclick="pauseSpeech()">⏸️ إيقاف مؤقت</button>
+      <button class="btn-audio btn-stop" onclick="stopSpeech()">⏹️ إيقاف</button>
+    </div>
+
+    <div class="custom-reader">
+      <textarea id="textInput">مَرْحَبًا بِكُمْ يَا أَبْطَالَ مَدْرَسَةِ عَيْنِ مَزِيغَ! أَنَا «رِفْقٌ»، صَدِيقُكُمْ فِي الْقِرَاءَةِ وَالْكِتَابَةِ وَالْعُلُومِ. سَنَنْطَلِقُ مَعًا عَلَى الشَّاشَةِ التَّفَاعُلِيَّةِ لِنَقْرَأَ، نَفْهَمَ، نَحْسُبَ، وَنُبْدِعَ بِاللُّغَاتِ الثَّلَاثِ. هَلْ أَنْتُمْ مُسْتَعِدُّونَ؟</textarea>
+      <div class="player-controls" style="margin-top:8px; margin-bottom:0;">
+        <button class="btn-audio btn-play" onclick="speakCurrentText()">▶️ انطق النص المكتوب أعلاه</button>
+      </div>
+      <div class="voice-sliders">
+        <label>طبقة الصوت (ذكوري): <input type="range" id="pitchRange" min="0.55" max="1.15" step="0.05" value="0.78"></label>
+        <label>سرعة القراءة: <input type="range" id="rateRange" min="0.65" max="1.25" step="0.05" value="0.88"></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <!-- 01 القراءة الجهرية -->
+    <div class="sec-header">
+      <span>01 • القراءة الجهرية (البذرة)</span>
+      <button class="sec-listen-btn" onclick="speakPreset(1)">🔊 استمع للنص كاملاً بصوت رِفْق</button>
+    </div>
+    
+    <div class="story-card">
+      <div class="story-top-actions">
+        <h3>رِحْلَةٌ عِلْمِيَّةٌ إِلَى نَبْعِ زَغْوَانَ</h3>
+        <button class="sec-listen-btn" onclick="speakPreset(1)">🔊 قراءة النص بالكامل</button>
+      </div>
+
+      <div class="para-block" id="para1">
+        <p>فِي صَبَاحٍ رَبِيعِيٍّ مُشْرِقٍ، انْطَلَقَ التِّلْمِيذَانِ سَامِي وَسَلْمَى، تِلْمِيذَا السَّنَةِ السَّادِسَةِ بِالْمَدْرَسَةِ الابْتِدَائِيَّةِ عَيْنِ مَزِيغَ، فِي رِحْلَةٍ عِلْمِيَّةٍ لِاسْتِكْشَافِ سِرِّ نَبْعِ زَغْوَانَ الْعَرِيقِ. وَقَفَ الطِّفْلَانِ أَمَامَ مَعْبَدِ الْمِيَاهِ الشَّامِخِ، يَتَأَمَّلَانِ الْمِيَاهَ الْعَذْبَةَ تَنْبَثِقُ بِغَزَارَةٍ مِنْ صُخُورِ الْجَبَلِ.</p>
+        <button class="para-btn" onclick="speakParagraph('para1')">🔊 استمع للفقرة الأولى</button>
+      </div>
+
+      <div class="para-block" id="para2">
+        <p>أَخْرَجَتْ سَلْمَى دَفْتَرَ مُلَاحَظَاتِهَا وَقَالَتْ: «انْظُرْ يَا سَامِي، لَقَدْ تَعَلَّمْنَا فِي دَرْسِ الإِيقَاظِ الْعِلْمِيِّ أَنَّ هَذِهِ الْمِيَاهَ الْجَوْفِيَّةَ هِيَ ثَمَرَةُ دَوْرَةِ الْمَاءِ فِي الطَّبِيعَةِ: فَمِيَاهُ الْبَحْرِ تَتَبَخَّرُ، ثُمَّ تَتَكَاثَفُ سُحُباً، لِتَنْزِلَ مَطَراً يَتَسَرَّبُ عَبْرَ صُخُورِ جَبَلِ زَغْوَانَ وَيُغَذِّي هَذَا النَّبْعَ».</p>
+        <button class="para-btn" onclick="speakParagraph('para2')">🔊 استمع لقول سلمى</button>
+      </div>
+
+      <div class="para-block" id="para3">
+        <p>أَجَابَ سَامِي مُبْتَسِماً وَهُوَ يُسَجِّلُ الأَرْقَامَ: «نَعَمْ يَا سَلْمَى، وَالْمُدْهِشُ أَنَّ هَذَا النَّبْعَ يَضُخُّ 150 لِتْراً فِي الدَّقِيقَةِ الْوَاحِدَةِ، وَقَدْ شَيَّدَ أَجْدَادُنَا الْحَنَايَا لِنَقْلِ هَذَا الْكَنْزِ الْمَائِيِّ مَسَافَةَ 132 كِيلُومِتْراً نَحْوَ قَرْطَاجَ، كَمَا نَسْتَفِيدُ مِنْهُ فِي مَدْرَسَتِنَا لِمَلْءِ الْخَزَّانِ ذِي سَعَةِ 4500 لِتْرٍ لِرَيِّ الْحَدِيقَةِ بِعَقْلَانِيَّةٍ دُونَ إِسْرَافٍ».</p>
+        <button class="para-btn" onclick="speakParagraph('para3')">🔊 استمع لقول سامي</button>
+      </div>
+
+      <div class="para-block" id="para4">
+        <p>وَقَبْلَ الْعَوْدَةِ إِلَى الْقِسْمِ، تَعَاهَدَ الصَّدِيقَانِ عَلَى نَشْرِ الْوَعْيِ بَيْنَ زُمَلَائِهِمَا لِحِمَايَةِ مِيَاهِ زَغْوَانَ مِنَ التَّلَوُّثِ وَالنُّفَايَاتِ، حَتَّى يَبْقَى الشِّرْيَانُ الأَزْرَقُ نَقِيّاً يَرْبِطُ الْجَبَلَ بِالْبَحْرِ، وَيَهَبُ الْحَيَاةَ لِتُونُسَ جِيلاً بَعْدَ جِيلٍ.</p>
+        <button class="para-btn" onclick="speakParagraph('para4')">🔊 استمع للفقرة الأخيرة</button>
+      </div>
+    </div>
+
+    <!-- 02 الفهم والرصيد المعجمي -->
+    <div class="sec-header">
+      <span>02 • الفهم والرصيد المعجمي (الجذور)</span>
+      <button class="sec-listen-btn" onclick="speakPreset(2)">🔊 استمع لتعليمات رِفْق</button>
+    </div>
+    <div class="grid-2">
+      <div class="box">
+        <h4>النشاط 1: أصلُ الكلمة بمعناها المناسب</h4>
+        <ul>
+          <li>1. <strong>تَنْبَثِقُ بِغَزَارَةٍ</strong> ⬅ تخرج وتتدفق بكثرة</li>
+          <li>2. <strong>الْحَنَايَا الرُّومَانِيَّةُ</strong> ⬅ قناطر حجرية ضخمة لنقل الماء</li>
+          <li>3. <strong>بِعَقْلَانِيَّةٍ</strong> ⬅ دون تبذير أو إسراف</li>
+          <li>4. <strong>الشِّرْيَانُ الأَزْرَقُ</strong> ⬅ مسار الماء العذب من الجبل للبحر</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4>النشاط 2: أسئلة الفهم العميق (تحدّي الأبطال)</h4>
+        <ul>
+          <li>• <strong>س1:</strong> أين وقف سامي وسلمى في بداية رحلتهما العلمية؟</li>
+          <li>• <strong>س2:</strong> كيف تتكوّن المياه الجوفية في جبل زغوان حسب شرح سلمى؟</li>
+          <li>• <strong>س3:</strong> ما العهد الذي قطعه الصديقان على نفسيهما قبل العودة إلى القسم؟</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 03 الإنتاج الكتابي الدامج -->
+    <div class="sec-header">
+      <span>03 • الإنتاج الكتابي الدامج (الساق)</span>
+      <button class="sec-listen-btn" onclick="speakPreset(3)">🔊 استمع لمفاتيح رِفْق</button>
+    </div>
+    <div class="grid-2">
+      <div class="box green-box">
+        <h4>🟢 المستوى الأخضر (المسار الموجّه – أتعلم على وتيرتي)</h4>
+        <p>أكمل الفقرة الوصفية باستعمال بنك العبارات الذهبية:</p>
+        <p style="margin:8px 0; font-weight:700;">« وقف التلميذان أمام .................... ، فشاهدَا المياه .................... تتدفق من .................... . فقرّرا المحافظة على هذا .................... من التلوث. »</p>
+        <p><strong>📦 بنك العبارات:</strong> [ الكنز المائي – معبد المياه الشامخ – صخور الجبل – العذبة النقية ]</p>
+      </div>
+      <div class="box amber-box">
+        <h4>🟡 المستوى الأصفر (المسار الإبداعي – التأليف الحر)</h4>
+        <p>حرّر حواراً متخيّلاً (من 5 أسطر) يدور بين قطرة ماء من جبل زغوان وتلميذ ترك صنبور المدرسة مفتوحاً.</p>
+        <p style="margin-top:8px;"><strong>💡 مفاتيح رِفْق:</strong> ابدأ بنداء مؤثر من قطرة الماء، ووظّف أسلوب النهي والأمر (لا تُبذّر – أغلق الصنبور بإحكام).</p>
+      </div>
+    </div>
+
+    <!-- 04 جسور المعرفة -->
+    <div class="sec-header">
+      <span>04 • جسور المعرفة (الرياضيات والإيقاظ العلمي)</span>
+      <button class="sec-listen-btn" onclick="speakPreset(4)">🔊 مساعدة رِفْق الحسابية</button>
+    </div>
+    <div class="grid-2">
+      <div class="box">
+        <h4>🔢 نشاط الرياضيات: حساب التدفق وسعة الخزان</h4>
+        <ul>
+          <li>1. يضخ نبع زغوان <strong>150 لتراً</strong> في الدقيقة الواحدة ⬅ كمية المياه المتدفقة في ساعة (60 دقيقة) = .......... لتر.</li>
+          <li>2. سعة خزان المدرسة <strong>4500 لتر</strong>، استُعمل منه <strong>60%</strong> لري الحديقة ⬅ المستهلكة = .......... لتر | المتبقية = .......... لتر.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4>🔬 نشاط الإيقاظ العلمي: دورة الماء وحمايته</h4>
+        <ul>
+          <li>1. رتّب مراحل دورة الماء: [ التبخر من البحر - التكاثف وتشكّل السحب - التساقط - التسرب الجوفي بالصخور ].</li>
+          <li>2. سؤال التفكير العلمي: لماذا تخرج المياه عذبة ونقية من صخور جبل زغوان الكلسية؟</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 05 التفتح اللغوي -->
+    <div class="sec-header">
+      <span>05 • التفتح اللغوي (Français & English)</span>
+      <button class="sec-listen-btn" onclick="speakPreset(5)">🔊 نصيحة رِفْق للغات</button>
+    </div>
+    <div class="grid-2">
+      <div class="box" dir="ltr">
+        <h4>🇫🇷 Français : Protégeons la source de Zaghouan !</h4>
+        <p>• <strong>Niveau Vert :</strong> « Pour garder notre eau .........., il faut .......... le robinet et .......... la nature. » (propre – fermer – protéger)</p>
+        <p style="margin-top:6px;">• <strong>Niveau Ambre :</strong> Écris une phrase à l'impératif pour sauver l'eau.</p>
+      </div>
+      <div class="box" dir="ltr">
+        <h4>🇬🇧 English : Water Heroes of Zaghouan</h4>
+        <p>• <strong>Match :</strong> Turn off ➡ the tap | Don't throw ➡ rubbish in the water.</p>
+        <p style="margin-top:6px;">• <strong>My Digital Eco-Badge (Canva) :</strong> ⭐ « Save Water, Save Life! » | ⭐ « Every Drop Counts! »</p>
+      </div>
+    </div>
+
+    <!-- 06 و 07 -->
+    <div class="sec-header">
+      <span>06 & 07 • تحدّي الألعاب وميثاق الأمان السيبراني (الزهرة والسنبلة)</span>
+      <button class="sec-listen-btn" onclick="speakPreset(6)">🔊 رسالة التتويج من رِفْق</button>
+    </div>
+    <div class="box green-box">
+      <h4>🛡️ ميثاق الإبداع الرقمي والأمان السيبراني (نادي الثقافة الرقمية)</h4>
+      <ul>
+        <li>☑️ <strong>1. الآلة مساعد وليست بديلاً:</strong> القصة من خيالي وصياغتي الذاتية وليست منسوخة.</li>
+        <li>☑️ <strong>2. الخصوصية أولاً:</strong> لم أكتب اسمي الكامل أو عنوان منزلي لحماية بياناتي الشخصية.</li>
+        <li>☑️ <strong>3. التفكير النقدي:</strong> راجعت نصي إملائياً وتثبتُّ من صحة الأرقام والمعلومات قبل النشر.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    العدة الذكية للمطالعة والكتابة الدامجة (رِفق) • إعداد الأستاذة فاتن المنّاعي – المدرسة الابتدائية عين مزيغ، زغوان
+  </div>
+</div>
+
+<!-- شريط التحكم العائم في الأسفل -->
+<div class="floating-bar">
+  <span class="floating-status" id="floatStatus">🤖 رِفْق جاهز للقراءة</span>
+  <button class="btn-audio btn-pause" style="padding:7px 14px; font-size:0.85rem;" onclick="pauseSpeech()">⏸️ إيقاف مؤقت</button>
+  <button class="btn-audio btn-stop" style="padding:7px 14px; font-size:0.85rem;" onclick="stopSpeech()">⏹️ إيقاف</button>
+</div>
+
+<script>
+const presets = [
+  "مَرْحَبًا بِكُمْ يَا أَبْطَالَ مَدْرَسَةِ عَيْنِ مَزِيغَ! أَنَا «رِفْقٌ»، صَدِيقُكُمْ فِي الْقِرَاءَةِ وَالْكِتَابَةِ وَالْعُلُومِ. سَنَنْطَلِقُ مَعًا عَلَى الشَّاشَةِ التَّفَاعُلِيَّةِ لِنَقْرَأَ، نَفْهَمَ، نَحْسُبَ، وَنُبْدِعَ بِاللُّغَاتِ الثَّلَاثِ. هَلْ أَنْتُمْ مُسْتَعِدُّونَ؟",
+  "رِحْلَةٌ عِلْمِيَّةٌ إِلَى نَبْعِ زَغْوَانَ. فِي صَبَاحٍ رَبِيعِيٍّ مُشْرِقٍ، انْطَلَقَ التِّلْمِيذَانِ سَامِي وَسَلْمَى، تِلْمِيذَا السَّنَةِ السَّادِسَةِ بِالْمَدْرَسَةِ الابْتِدَائِيَّةِ عَيْنِ مَزِيغَ، فِي رِحْلَةٍ عِلْمِيَّةٍ لِاسْتِكْشَافِ سِرِّ نَبْعِ زَغْوَانَ الْعَرِيقِ. وَقَفَ الطِّفْلَانِ أَمَامَ مَعْبَدِ الْمِيَاهِ الشَّامِخِ، يَتَأَمَّلَانِ الْمِيَاهَ الْعَذْبَةَ تَنْبَثِقُ بِغَزَارَةٍ مِنْ صُخُورِ الْجَبَلِ. أَخْرَجَتْ سَلْمَى دَفْتَرَ مُلَاحَظَاتِهَا وَقَالَتْ: «انْظُرْ يَا سَامِي، لَقَدْ تَعَلَّمْنَا فِي دَرْسِ الإِيقَاظِ الْعِلْمِيِّ أَنَّ هَذِهِ الْمِيَاهَ الْجَوْفِيَّةَ هِيَ ثَمَرَةُ دَوْرَةِ الْمَاءِ فِي الطَّبِيعَةِ: فَمِيَاهُ الْبَحْرِ تَتَبَخَّرُ، ثُمَّ تَتَكَاثَفُ سُحُباً، لِتَنْزِلَ مَطَراً يَتَسَرَّبُ عَبْرَ صُخُورِ جَبَلِ زَغْوَانَ وَيُغَذِّي هَذَا النَّبْعَ». أَجَابَ سَامِي مُبْتَسِماً وَهُوَ يُسَجِّلُ الأَرْقَامَ: «نَعَمْ يَا سَلْمَى، وَالْمُدْهِشُ أَنَّ هَذَا النَّبْعَ يَضُخُّ مِائَةً وَخَمْسِينَ لِتْراً فِي الدَّقِيقَةِ الْوَاحِدَةِ، وَقَدْ شَيَّدَ أَجْدَادُنَا الْحَنَايَا لِنَقْلِ هَذَا الْكَنْزِ الْمَائِيِّ مَسَافَةَ مِائَةٍ وَاثْنَيْنِ وَثَلَاثِينَ كِيلُومِتْراً نَحْوَ قَرْطَاجَ، كَمَا نَسْتَفِيدُ مِنْهُ فِي مَدْرَسَتِنَا لِمَلْءِ الْخَزَّانِ ذِي سَعَةِ أَرْبَعَةِ آلَافٍ وَخَمْسِمِائَةِ لِتْرٍ لِرَيِّ الْحَدِيقَةِ بِعَقْلَانِيَّةٍ دُونَ إِسْرَافٍ». وَقَبْلَ الْعَوْدَةِ إِلَى الْقِسْمِ، تَعَاهَدَ الصَّدِيقَانِ عَلَى نَشْرِ الْوَعْيِ بَيْنَ زُمَلَائِهِمَا لِحِمَايَةِ مِيَاهِ زَغْوَانَ مِنَ التَّلَوُّثِ وَالنُّفَايَاتِ، حَتَّى يَبْقَى الشِّرْيَانُ الأَزْرَقُ نَقِيّاً يَرْبِطُ الْجَبَلَ بِالْبَحْرِ، وَيَهَبُ الْحَيَاةَ لِتُونُسَ جِيلاً بَعْدَ جِيلٍ.",
+  "هَيَّا نَصِلُ كُلَّ كَلِمَةٍ بِمَعْنَاهَا الصَّحِيحِ عَلَى الشَّاشَةِ! تَذَكَّرُوا: الْحَنَايَا هِيَ الْقَنَاطِرُ الْحَجَرِيَّةُ الضَّخْمَةُ الَّتِي بَنَاهَا أَجْدَادُنَا لِنَقْلِ الْمَاءِ نَحْوَ قَرْطَاجَ. وَفِي أَسْئِلَةِ الْفَهْمِ، ابْحَثُوا عَنِ الْعَهْدِ الَّذِي قَطَعَهُ الصَّدِيقَانِ فِي الْفِقْرَةِ الأَخِيرَةِ مِنَ النَّصِّ!",
+  "اخْتَرْ مَسَارَكَ حَسَبَ وَتِيرَتِكَ! لَنْ أَكْتُبَ مَكَانَكَ، بَلْ سَأُعْطِيكَ مَفَاتِيحَ وَعِبَارَاتٍ ذَهَبِيَّةً لِتُبْدِعَ بِقَلَمِكَ. فِي الْمَسَارِ الأَخْضَرِ اسْتَعْمِلْ بَنْكَ الْعِبَارَاتِ، وَفِي الْمَسَارِ الأَصْفَرِ ابْدَأْ حِوَارَكَ بِنِدَاءٍ مُؤَثِّرٍ مِنْ قَطْرَةِ الْمَاءِ!",
+  "فَكِّرْ مَعِي يَا بَطَلُ! السَّاعَةُ فِيهَا سِتُّونَ دَقِيقَةً؛ اضْرِبْ تَدَفُّقَ الدَّقِيقَةِ الْوَاحِدَةِ، وَهُوَ مِائَةٌ وَخَمْسُونَ لِتْراً، فِي سِتِّينَ لِتَكْتَشِفَ النَّتِيجَةَ!",
+  "أَحْسَنْتُمْ يَا أَبْطَالَ اللُّغَاتِ! ابْدَؤُوا جُمْلَتَكُمُ الْفَرَنْسِيَّةَ بِفِعْلِ أَمْرٍ مِثْلَ: بْرُوتِيجُونْ، وَسَجِّلُوا شِعَارَكُمُ الإِنْجِلِيزِيَّ لِحِمَايَةِ الْمَاءِ!",
+  "تَوَقَّفُوا قَلِيلاً يَا مُبْدِعِينَ! قَبْلَ نَشْرِ قِصَّتِكُمْ، هَلِ الْتَزَمْتُمْ بِقَوَاعِدِ الأَمَانِ الثَّلَاثِ؟ الآلَةُ مُسَاعِدٌ وَلَيْسَتْ بَدِيلاً، الْخُصُوصِيَّةُ أَوَّلاً، وَالتَّفْكِيرُ النَّقْدِيُّ. مُبَارَكٌ لَكُمْ يَا أَبْطَالَ عَيْنِ مَزِيغَ، حَصَدْتُمْ ثَلَاثَ نُجُومٍ ذَهَبِيَّةٍ!"
+];
+
+let synth = window.speechSynthesis;
+let voices = [];
+
+function loadVoices() { voices = synth.getVoices(); }
+loadVoices();
+if (speechSynthesis.onvoiceschanged !== undefined) { speechSynthesis.onvoiceschanged = loadVoices; }
+
+function getMaleArabicVoice() {
+  let arVoices = voices.filter(v => v.lang.includes('ar'));
+  let male = arVoices.find(v => /male|naayf|tarik|hamed|maged|hamza|bassel/i.test(v.name));
+  return male || arVoices[0] || null;
+}
+
+function clearHighlights() {
+  document.querySelectorAll('.para-block').forEach(el => el.classList.remove('active-para'));
+}
+
+function speakPreset(idx) {
+  clearHighlights();
+  const text = presets[idx];
+  document.getElementById('textInput').value = text;
+  playAudio(text);
+}
+
+function speakParagraph(paraId) {
+  clearHighlights();
+  const block = document.getElementById(paraId);
+  block.classList.add('active-para');
+  const pText = block.querySelector('p').innerText;
+  document.getElementById('textInput').value = pText;
+  playAudio(pText);
+}
+
+function speakCurrentText() {
+  clearHighlights();
+  const text = document.getElementById('textInput').value.trim();
+  if (text) playAudio(text);
+}
+
+function playAudio(text) {
+  synth.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'ar-SA';
+  const selectedVoice = getMaleArabicVoice();
+  if (selectedVoice) utter.voice = selectedVoice;
+
+  utter.pitch = parseFloat(document.getElementById('pitchRange').value);
+  utter.rate = parseFloat(document.getElementById('rateRange').value);
+
+  const avatar = document.getElementById('avatar');
+  const status = document.getElementById('statusText');
+  const floatStatus = document.getElementById('floatStatus');
+
+  utter.onstart = () => {
+    avatar.classList.add('speaking');
+    status.textContent = "🔊 رِفْق يتحدث الآن... استمعوا جيداً!";
+    floatStatus.textContent = "🔊 رِفْق يقرأ الآن...";
+  };
+  utter.onend = () => {
+    avatar.classList.remove('speaking');
+    clearHighlights();
+    status.textContent = "✅ انتهى رِفْق من القراءة. اضغط على أي زر لإعادة الاستماع!";
+    floatStatus.textContent = "✅ انتهى رِفْق من القراءة";
+  };
+  utter.onerror = () => {
+    avatar.classList.remove('speaking');
+    status.textContent = "⚠️ تأكد من رفع صوت الهاتف ثم اضغط مرة أخرى.";
+    floatStatus.textContent = "⚠️ اضغط لإعادة التشغيل";
+  };
+
+  synth.speak(utter);
+}
+
+function pauseSpeech() {
+  if (synth.speaking && !synth.paused) {
+    synth.pause();
+    document.getElementById('statusText').textContent = "⏸️ تم إيقاف الصوت مؤقتاً";
+    document.getElementById('floatStatus').textContent = "⏸️ إيقاف مؤقت";
+  } else if (synth.paused) {
+    synth.resume();
+    document.getElementById('statusText').textContent = "🔊 رِفْق يواصل القراءة...";
+    document.getElementById('floatStatus').textContent = "🔊 رِفْق يواصل القراءة...";
+  }
+}
+
+function stopSpeech() {
+  synth.cancel();
+  clearHighlights();
+  document.getElementById('avatar').classList.remove('speaking');
+  document.getElementById('statusText').textContent = "⏹️ تم إيقاف القراءة.";
+  document.getElementById('floatStatus').textContent = "⏹️ تم الإيقاف";
+}
+</script>
+</body>
+</html>
