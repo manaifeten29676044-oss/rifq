@@ -70,24 +70,24 @@
         <td><strong>2. الدليل التفاعلي الناطق</strong></td>
         <td>بوابة منهجية بعنوان <em>«المطالعة بذرة والكتابة ثمرتها»</em> تضم 15 محطة تفاعلية ومكتبة رقمية بـ 7 قصص مضبوطة بالشكل يقرأها التلميذ، مع ملخصات صوتية وتحديات فهم بصوت «رِفْق».</td>
         <td>
-          <a class="go-btn" href="https://github.io" target="_blank">افتح الدليل التفاعلي</a>
-          <span class="url">manaifeten29676044-oss.github.io/rifq/dalil.html</span>
+          <a class="go-btn" data-path="dalil.html" href="#" target="_blank">افتح الدليل التفاعلي</a>
+          <span class="url" data-text="dalil.html"></span>
         </td>
       </tr>
       <tr>
         <td><strong>3. الدرس التفاعلي التطبيقي</strong></td>
         <td>تطبيق ميداني لنص <em>«رحلة علمية إلى نبع زغوان»</em> يدمج القراءة الجهرية، القاموس الصوتي كلمةً بكلمة، مساري التعلم الفارقي، وجسور العلوم واللغات.</td>
         <td>
-          <a class="go-btn" href="https://github.io" target="_blank">افتح الدرس التفاعلي</a>
-          <span class="url">manaifeten29676044-oss.github.io/rifq/</span>
+          <a class="go-btn" data-path="" href="#" target="_blank">افتح الدرس التفاعلي</a>
+          <span class="url" data-text=""></span>
         </td>
       </tr>
       <tr>
         <td><strong>4. كراس التلميذ والملصق التعريفي</strong></td>
         <td>كراس <em>«أتعلم على وتيرتي»</em> الورقي الدامج بالمسارات الثلاثة، مرفق بالبطاقة المنهجية والملصق التعريفي بهوية المشروع.</td>
         <td>
-          <a class="go-btn" href="https://github.io" target="_blank">افتح كراس التلميذ</a>
-          <span class="url">manaifeten29676044-oss.github.io/rifq/korras.html</span>
+          <a class="go-btn" data-path="korras.html" href="#" target="_blank">افتح كراس التلميذ</a>
+          <span class="url" data-text="korras.html"></span>
         </td>
       </tr>
     </tbody>
@@ -117,12 +117,21 @@
 
   <div class="links-box">
     <div style="color:#fde68a;font-weight:bold;margin-bottom:6px;text-align:center;">الروابط المباشرة للبيئة الرقمية المتكاملة (قابلة للنقر المباشر)</div>
-    <p style="margin:6px 0;"><strong>1. الدرس التفاعلي التطبيقي (رحلة علمية إلى نبع زغوان):</strong><br><a href="https://github.io" target="_blank">https://github.io</a></p>
-    <p style="margin:6px 0;"><strong>2. الدليل التفاعلي الناطق بالقصص السبع (المطالعة بذرة والكتابة ثمرتها):</strong><br><a href="https://github.io" target="_blank">https://github.io</a></p>
-    <p style="margin:6px 0;"><strong>3. كراس التلميذ الدامج (أتعلم على وتيرتي):</strong><br><a href="https://github.io" target="_blank">https://github.io</a></p>
+    <p style="margin:6px 0;"><strong>1. الدرس التفاعلي التطبيقي (رحلة علمية إلى نبع زغوان):</strong><br><a data-path="" data-text="" href="#" target="_blank"></a></p>
+    <p style="margin:6px 0;"><strong>2. الدليل التفاعلي الناطق بالقصص السبع (المطالعة بذرة والكتابة ثمرتها):</strong><br><a data-path="dalil.html" data-text="dalil.html" href="#" target="_blank"></a></p>
+    <p style="margin:6px 0;"><strong>3. كراس التلميذ الدامج (أتعلم على وتيرتي):</strong><br><a data-path="korras.html" data-text="korras.html" href="#" target="_blank"></a></p>
   </div>
   <div class="foot">وثيقة رسمية مرفقة بملف ترشح الأستاذة فاتن المنّاعي • المدرسة الابتدائية عَيْن مْزِيغ – ولاية زغوان</div>
 </div>
 
+<script>
+  const baseUrl = window.location.origin + '/rifq/';
+  document.querySelectorAll('[data-path]').forEach(el => {
+    el.href = baseUrl + el.getAttribute('data-path');
+  });
+  document.querySelectorAll('[data-text]').forEach(el => {
+    el.textContent = baseUrl + el.getAttribute('data-text');
+  });
+</script>
 </body>
 </html>
