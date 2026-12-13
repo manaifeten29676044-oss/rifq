@@ -5,92 +5,286 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>المطالعة بذرة والكتابة ثمرتها — الدليل التفاعلي الناطق | الأستاذة فاتن المنّاعي</title>
 <style>
-  :root { --sidebar-bg: #144524; --sidebar-active: #2e6f40; --emerald: #1b6535; --gold: #d99b26; --cream: #f4f7f2; --text: #1c2e22; }
+  :root { --bg: #144524; --act: #2e6f40; --em: #1b6535; --gold: #d99b26; --cr: #f4f7f2; }
   * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
-  body { margin: 0; padding: 0; background: var(--cream); color: var(--text); display: flex; min-height: 100vh; overflow-x: hidden; }
-  .sidebar { width: 245px; background: var(--sidebar-bg); color: #fff; padding: 14px 10px 85px 10px; flex-shrink: 0; display: flex; flex-direction: column; gap: 4px; border-left: 3px solid var(--gold); transition: transform 0.3s ease; z-index: 100; }
-  .sidebar-header { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px 12px 10px; border-bottom: 1px solid rgba(255,255,255,0.2); font-weight: bold; font-size: 1.05rem; color: #a7f3d0; }
-  .nav-item { background: transparent; border: none; color: #e2f1e8; text-align: right; padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; font-weight: 600; }
-  .nav-item:hover { background: rgba(255,255,255,0.1); }
-  .nav-item.active { background: var(--sidebar-active); color: #fff; font-weight: bold; border-right: 4px solid var(--gold); }
-  .main { flex: 1; display: flex; flex-direction: column; min-height: 100vh; padding-bottom: 85px; }
-  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: rgba(255,255,255,0.95); border-bottom: 1px solid #cbd5e1; position: sticky; top: 0; z-index: 50; flex-wrap: wrap; gap: 6px; }
-  .btn-nav { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 5px 10px; cursor: pointer; font-weight: bold; color: var(--emerald); font-size: 0.85rem; }
-  .btn-map { background: var(--emerald); color: #fff; border: none; border-radius: 20px; padding: 6px 12px; font-weight: bold; cursor: pointer; font-size: 0.82rem; text-decoration: none; }
-  .btn-lesson { background: var(--gold); color: #1c1917; border: none; border-radius: 20px; padding: 6px 12px; font-weight: bold; cursor: pointer; font-size: 0.82rem; text-decoration: none; }
-  .menu-toggle { display: none; background: var(--sidebar-bg); color: #fff; border: none; border-radius: 8px; padding: 6px 10px; font-weight: bold; cursor: pointer; }
-  .slide { display: none; max-width: 880px; width: 100%; margin: 18px auto; padding: 0 16px; }
-  .slide.active { display: block; }
-  .rifq-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-  .btn-voice { background: linear-gradient(135deg, #e08e1b, #c7760a); color: #fff; border: none; padding: 8px 15px; border-radius: 25px; font-weight: bold; font-size: 0.86rem; cursor: pointer; }
-  .hero-box { text-align: center; padding: 26px 18px; background: #fff; border-radius: 22px; border: 2px solid #d1fae5; box-shadow: 0 8px 20px rgba(20,69,36,0.06); }
-  .tag-pill { display: inline-block; background: #dcfce7; color: #166534; padding: 4px 16px; border-radius: 20px; font-weight: bold; font-size: 0.88rem; }
-  .hero-title { font-size: 1.85rem; color: #14532d; margin: 10px 0; font-weight: bold; }
-  .author-tag { margin-top: 10px; font-size: 0.9rem; color: #166534; font-weight: bold; background: #f0fdf4; display: inline-block; padding: 6px 16px; border-radius: 12px; border: 1px solid #bbf7d0; }
-  .btn-start { background: #2e6f40; color: #fff; border: none; padding: 11px 24px; border-radius: 14px; font-size: 1rem; font-weight: bold; cursor: pointer; }
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0; }
-  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin: 12px 0; }
-  .info-card { background: #fff; border-radius: 16px; padding: 15px; border: 1.5px solid #e2e8f0; text-align: center; }
-  .info-card h3 { margin: 6px 0; color: #14532d; font-size: 1.05rem; }
-  .quote-banner { background: #dcfce7; border: 1.5px solid #86efac; border-radius: 14px; padding: 14px; text-align: center; color: #14532d; font-weight: bold; margin: 14px 0; }
-  .prompt-bar { background: #fef3c7; border: 1.5px solid #f59e0b; border-radius: 14px; padding: 9px 14px; font-weight: bold; color: #92400e; margin: 14px 0 8px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-  textarea { width: 100%; padding: 12px; border: 2px dashed #94a3b8; border-radius: 14px; background: #fff; font-size: 0.95rem; min-height: 80px; }
-  .word-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
-  .chip { background: #fff; border: 1.5px solid #cbd5e1; padding: 7px 14px; border-radius: 10px; font-weight: bold; cursor: pointer; color: #14532d; }
-  .map-card { background: #fff; border-radius: 16px; padding: 14px; text-align: center; border: 2px solid #d1fae5; cursor: pointer; }
-  .library-box { background: #4a3228; color: #fff; border-radius: 18px; padding: 18px; margin-top: 16px; text-align: center; border: 2px solid var(--gold); }
-  .book-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
-  .book-item { background: rgba(255,255,255,0.15); border: 1.5px solid rgba(255,255,255,0.3); border-radius: 12px; padding: 12px 8px; cursor: pointer; font-size: 0.92rem; font-weight: bold; }
-  .book-item:hover { background: var(--gold); color: #1c1917; }
-  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 500; align-items: center; justify-content: center; padding: 14px; }
-  .modal-box { background: #fffdf7; border: 3px solid var(--gold); border-radius: 22px; max-width: 720px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 20px; }
-  .story-reader { font-size: 1.26rem; line-height: 2.15; color: #1c2e22; background: #fff; padding: 16px; border-radius: 14px; border-right: 5px solid var(--emerald); margin: 12px 0; text-align: justify; }
-  .summary-box { background: #ecfdf5; border: 2px solid #10b981; border-radius: 14px; padding: 14px; margin-top: 12px; }
-  .quiz-box { background: #fefce8; border: 2px solid #eab308; border-radius: 14px; padding: 14px; margin-top: 12px; }
-  .opt-btn { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 7px 14px; margin: 4px; font-weight: bold; cursor: pointer; }
-  .opt-btn.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
-  .opt-btn.no { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
-  .switch-row { display: flex; align-items: center; justify-content: space-between; background: #fff; padding: 12px; border-radius: 14px; border: 1.5px solid #e2e8f0; }
-  .ext-btn { text-decoration: none; padding: 7px 14px; border-radius: 20px; font-weight: bold; font-size: 0.84rem; color: #fff; display: inline-block; margin: 4px; }
-  .stars { font-size: 1.5rem; cursor: pointer; color: #cbd5e1; }
-  .stars span.on { color: #f59e0b; }
-  .audio-footer { position: fixed; bottom: 0; left: 0; right: 0; background: #144524; color: #fff; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 3px solid var(--gold); z-index: 200; font-size: 0.84rem; flex-wrap: wrap; }
-  .voice-select { background: #fff; color: #144524; border: none; border-radius: 8px; padding: 4px 8px; font-weight: bold; max-width: 170px; }
-  .btn-stop { background: #dc2626; color: #fff; border: none; border-radius: 8px; padding: 5px 12px; font-weight: bold; cursor: pointer; }
-  @media (max-width: 768px) {
-    .sidebar { position: fixed; top: 0; right: 0; bottom: 0; transform: translateX(100%); }
-    .sidebar.open { transform: translateX(0); }
-    .menu-toggle { display: inline-block; }
-  }
+  body { margin: 0; background: var(--cr); color: #1c2e22; display: flex; min-height: 100vh; }
+  .sb { width: 230px; background: var(--bg); color: #fff; padding: 12px 8px 80px; flex-shrink: 0; display: flex; flex-direction: column; gap: 4px; border-left: 3px solid var(--gold); z-index: 100; transition: 0.3s; }
+  .ni { background: none; border: none; color: #e2f1e8; text-align: right; padding: 7px 10px; border-radius: 8px; cursor: pointer; font-size: 0.88rem; font-weight: 600; }
+  .ni.active { background: var(--act); color: #fff; font-weight: bold; border-right: 4px solid var(--gold); }
+  .main { flex: 1; padding-bottom: 85px; }
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: #fff; border-bottom: 1px solid #cbd5e1; position: sticky; top: 0; z-index: 50; flex-wrap: wrap; gap: 6px; }
+  .bn { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 5px 10px; cursor: pointer; font-weight: bold; color: var(--em); }
+  .bm { background: var(--em); color: #fff; border: none; border-radius: 18px; padding: 6px 12px; font-weight: bold; cursor: pointer; font-size: 0.82rem; }
+  .bl { background: var(--gold); color: #1c1917; border-radius: 18px; padding: 6px 12px; font-weight: bold; font-size: 0.82rem; text-decoration: none; }
+  .mt { display: none; background: var(--bg); color: #fff; border: none; border-radius: 8px; padding: 6px 10px; font-weight: bold; cursor: pointer; }
+  .sl { display: none; max-width: 860px; margin: 16px auto; padding: 0 14px; }
+  .sl.active { display: block; }
+  .rh { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .bv { background: #d97706; color: #fff; border: none; padding: 7px 14px; border-radius: 20px; font-weight: bold; font-size: 0.85rem; cursor: pointer; }
+  .hb { text-align: center; padding: 24px 16px; background: #fff; border-radius: 20px; border: 2px solid #d1fae5; }
+  .tag { display: inline-block; background: #dcfce7; color: #166534; padding: 4px 14px; border-radius: 20px; font-weight: bold; font-size: 0.85rem; }
+  .at { margin-top: 10px; font-size: 0.9rem; color: #166534; font-weight: bold; background: #f0fdf4; display: inline-block; padding: 6px 14px; border-radius: 10px; border: 1px solid #bbf7d0; }
+  .bs { background: #2e6f40; color: #fff; border: none; padding: 10px 22px; border-radius: 12px; font-size: 1rem; font-weight: bold; cursor: pointer; }
+  .g2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 10px 0; }
+  .g3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 10px 0; }
+  .ic { background: #fff; border-radius: 14px; padding: 14px; border: 1.5px solid #e2e8f0; text-align: center; }
+  .qb { background: #dcfce7; border: 1.5px solid #86efac; border-radius: 12px; padding: 12px; text-align: center; color: #14532d; font-weight: bold; margin: 12px 0; }
+  .pb { background: #fef3c7; border: 1.5px solid #f59e0b; border-radius: 12px; padding: 8px 12px; font-weight: bold; color: #92400e; margin: 12px 0 6px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+  textarea { width: 100%; padding: 10px; border: 2px dashed #94a3b8; border-radius: 12px; background: #fff; font-size: 0.95rem; min-height: 75px; }
+  .chip { background: #fff; border: 1.5px solid #cbd5e1; padding: 6px 12px; border-radius: 10px; font-weight: bold; cursor: pointer; color: #14532d; margin: 3px; }
+  .mc { background: #fff; border-radius: 14px; padding: 12px; text-align: center; border: 2px solid #d1fae5; cursor: pointer; }
+  .lb { background: #4a3228; color: #fff; border-radius: 16px; padding: 16px; margin-top: 14px; text-align: center; border: 2px solid var(--gold); }
+  .bg { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; margin-top: 10px; }
+  .bi { background: rgba(255,255,255,0.16); border: 1.5px solid rgba(255,255,255,0.35); border-radius: 10px; padding: 10px 6px; cursor: pointer; font-size: 0.9rem; font-weight: bold; }
+  .bi:hover { background: var(--gold); color: #000; }
+  .mo { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 500; align-items: center; justify-content: center; padding: 12px; }
+  .mb { background: #fffdf7; border: 3px solid var(--gold); border-radius: 18px; max-width: 700px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 18px; }
+  .sr { font-size: 1.22rem; line-height: 2.1; background: #fff; padding: 14px; border-radius: 12px; border-right: 5px solid var(--em); margin: 10px 0; text-align: justify; }
+  .sbx { background: #ecfdf5; border: 2px solid #10b981; border-radius: 12px; padding: 12px; margin-top: 10px; }
+  .qbx { background: #fefce8; border: 2px solid #eab308; border-radius: 12px; padding: 12px; margin-top: 10px; }
+  .ob { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 6px 12px; margin: 4px; font-weight: bold; cursor: pointer; }
+  .ob.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .ob.no { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+  .sw { display: flex; align-items: center; justify-content: space-between; background: #fff; padding: 10px; border-radius: 12px; border: 1.5px solid #e2e8f0; }
+  .eb { text-decoration: none; padding: 6px 12px; border-radius: 18px; font-weight: bold; font-size: 0.82rem; color: #fff; display: inline-block; margin: 3px; }
+  .st { font-size: 1.4rem; cursor: pointer; color: #cbd5e1; }
+  .st span.on { color: #f59e0b; }
+  .af { position: fixed; bottom: 0; left: 0; right: 0; background: #144524; color: #fff; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 6px; border-top: 3px solid var(--gold); z-index: 200; font-size: 0.82rem; flex-wrap: wrap; }
+  .vs { background: #fff; color: #144524; border: none; border-radius: 6px; padding: 4px 6px; font-weight: bold; max-width: 155px; }
+  .bst { background: #dc2626; color: #fff; border: none; border-radius: 6px; padding: 4px 10px; font-weight: bold; cursor: pointer; }
+  @media (max-width: 768px) { .sb { position: fixed; top: 0; right: 0; bottom: 0; transform: translateX(100%); } .sb.open { transform: translateX(0); } .mt { display: inline-block; } }
 </style>
 </head>
 <body>
-<aside class="sidebar" id="sidebar">
-  <div class="sidebar-header"><span>🌳 الدليل التفاعلي</span><button onclick="toggleSidebar()" style="background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;">✕</button></div>
-  <button class="nav-item active" onclick="goSlide(0)">🌳 الغلاف</button>
-  <button class="nav-item" onclick="goSlide(1)">🤝 الورقة والشاشة</button>
-  <button class="nav-item" onclick="goSlide(2)">🛡️ الميثاق</button>
-  <button class="nav-item" onclick="goSlide(3)">📍 خريطة المحطات والقصص</button>
-  <button class="nav-item" onclick="goSlide(4)">🌱 ① البذرة</button>
-  <button class="nav-item" onclick="goSlide(5)">🌿 ② الجذور</button>
-  <button class="nav-item" onclick="goSlide(6)">🌴 ③ الساق</button>
-  <button class="nav-item" onclick="goSlide(7)">💬 التدوين الذكي</button>
-  <button class="nav-item" onclick="goSlide(8)">🌸 ④ الزهرة</button>
-  <button class="nav-item" onclick="goSlide(9)">🍎 ⑤ الثمرة</button>
-  <button class="nav-item" onclick="goSlide(10)">🌾 ⑥ السنبلة</button>
-  <button class="nav-item" onclick="goSlide(11)">💻 الأركان الرقمية</button>
-  <button class="nav-item" onclick="goSlide(12)">🧪 مختبر ماذا لو؟</button>
-  <button class="nav-item" onclick="goSlide(13)">📊 لوحة المعلم</button>
-  <button class="nav-item" onclick="goSlide(14)">⭐ الخاتمة</button>
+<aside class="sb" id="sb">
+  <div style="display:flex;justify-content:space-between;padding:6px 8px 10px;border-bottom:1px solid rgba(255,255,255,0.2);font-weight:bold;color:#a7f3d0;"><span>🌳 الدليل التفاعلي</span><button onclick="tg()" style="background:none;border:none;color:#fff;font-size:1.1rem;cursor:pointer;">✕</button></div>
+  <button class="ni active" onclick="go(0)">🌳 الغلاف</button>
+  <button class="ni" onclick="go(1)">🤝 الورقة والشاشة</button>
+  <button class="ni" onclick="go(2)">🛡️ الميثاق</button>
+  <button class="ni" onclick="go(3)">📍 الخريطة والقصص</button>
+  <button class="ni" onclick="go(4)">🌱 ① البذرة</button>
+  <button class="ni" onclick="go(5)">🌿 ② الجذور</button>
+  <button class="ni" onclick="go(6)">🌴 ③ الساق</button>
+  <button class="ni" onclick="go(7)">💬 التدوين الذكي</button>
+  <button class="ni" onclick="go(8)">🌸 ④ الزهرة</button>
+  <button class="ni" onclick="go(9)">🍎 ⑤ الثمرة</button>
+  <button class="ni" onclick="go(10)">🌾 ⑥ السنبلة</button>
+  <button class="ni" onclick="go(11)">💻 الأركان الرقمية</button>
+  <button class="ni" onclick="go(12)">🧪 مختبر ماذا لو؟</button>
+  <button class="ni" onclick="go(13)">📊 لوحة المعلم</button>
+  <button class="ni" onclick="go(14)">⭐ الخاتمة</button>
 </aside>
 
 <div class="main">
-  <div class="topbar">
+  <div class="top">
     <div style="display:flex;align-items:center;gap:6px;">
-      <button class="menu-toggle" onclick="toggleSidebar()">☰ القائمة</button>
-      <button class="btn-nav" onclick="prevSlide()">→ السابق</button>
-      <button class="btn-nav" onclick="nextSlide()">التالي ←</button>
-      <span id="pageIndicator" style="font-weight:bold;color:#475569;font-size:0.85rem;">1 / 15</span>
+      <button class="mt" onclick="tg()">☰ القائمة</button>
+      <button class="bn" onclick="go(cur-1)">→ السابق</button>
+      <button class="bn" onclick="go(cur+1)">التالي ←</button>
+      <span id="pi" style="font-weight:bold;color:#475569;font-size:0.84rem;">1 / 15</span>
     </div>
     <div style="display:flex;align-items:center;gap:6px;">
-      <button class="btn-map" onclick="goSlide(3)">📍 الخريطة والقصص</button>
+      <button class="bm" onclick="go(3)">📍 الخريطة والقصص</button>
+      <a class="bl" href="index.html">🏞️ درس نبع زغوان</a>
+    </div>
+  </div>
+
+  <section class="sl active">
+    <div class="hb">
+      <div class="tag">مشروع مدرسي تفاعلي 🌿</div>
+      <h1 style="font-size:1.8rem;color:#14532d;margin:10px 0;">المطالعة بذرة والكتابة ثمرتها</h1>
+      <p>رحلة العبور من صمت الصفحات إلى ضجيج الإبداع في العصر الرقمي</p>
+      <div class="at">الأستاذة فاتن المنّاعي | المدرسة الابتدائية عَيْن مْزِيغ – ولاية زغوان</div>
+      <div style="margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button class="bs" onclick="go(3)">📚 افتح المكتبة والخريطة</button>
+        <button class="bv" onclick="spk('مَرْحَباً بِكُمْ يَا أَبْطَالَ مَدْرَسَةِ عَيْنْ مْزِيغْ فِي دَلِيلِ الْمُطَالَعَةِ بَذْرَةٌ وَالْكِتَابَةِ ثَمَرَتُهَا! أَنَا رِفْقْ، صَدِيقُكُمُ الذَّكِيُّ، سَأُرَافِقُكُمْ بِصَوْتِي الْفَصِيحِ فِي كُلِّ مَحَطَّةٍ.')">🔊 ترحيب رِفْق الفصيح</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sl">
+    <div class="rh"><h2 style="color:#14532d;margin:0;">🤝 صلح تاريخي بين الورقة والشاشة</h2><button class="bv" onclick="spk('صُلْحٌ تَارِيخِيٌّ بَيْنَ الْوَرَقَةِ وَالشَّاشَةِ! الْقَلَمُ يَزْرَعُ الْبَذْرَةَ، وَالذَّكَاءُ الاصْطِنَاعِيُّ يَسْقِيهَا بِالضَّوْءِ.')">🔊 اسمع شرح رِفْق</button></div>
+        <div class="g2"><div class="ic"><h3>🌿 الورقة والقلم</h3><p>بوابة العبور ومسودة العقل الأولى.</p></div><div class="ic"><h3>🧠 الرقاقة الذكية</h3><p>استوديوهات الذكاء الاصطناعي لصقل الأفكار.</p></div></div>
+    <div class="qb">« القلم يزرع البذرة، والذكاء الاصطناعي يسقيها بالضوء. »</div>
+    <div class="pb"><span>🍎 ثمرتي اليوم – ما رأيك؟</span><button class="bv" onclick="rb('t1')">🔊 اقرأ انطباعي</button></div>
+    <textarea id="t1" oninput="sv(this)" placeholder="اكتب انطباعك هنا..."></textarea>
+  </section>
+
+  <section class="sl">
+    <div class="rh"><h2 style="color:#14532d;margin:0;">🛡️ ميثاق الإبداع الرقمي والأمان</h2><button class="bv" onclick="spk('مِيثَاقُ الإِبْدَاعِ الرَّقْمِيِّ وَالأَمَانِ: الآلَةُ مُسَاعِدٌ وَلَيْسَتْ بَدِيلاً، حَافِظْ عَلَى الأَمَانَةِ الْعِلْمِيَّةِ، وَاحْمِ خُصُوصِيَّتَكَ.')">🔊 اسمع الميثاق</button></div>
+    <div class="g2">
+      <div class="sw"><div><strong>الآلة مساعد، ليست بديلاً</strong></div><input type="checkbox" onchange="spk('أَحْسَنْتَ أَيُّهَا الْبَطَلُ!')"></div>
+      <div class="sw"><div><strong>الأمانة العلمية</strong></div><input type="checkbox" onchange="spk('رَائِعٌ يَا بَطَلُ!')"></div>
+      <div class="sw"><div><strong>الخصوصية أولاً</strong></div><input type="checkbox" onchange="spk('مُمْتَازٌ يَا بَطَلُ!')"></div>
+      <div class="sw"><div><strong>التفكير النقدي</strong></div><input type="checkbox" onchange="spk('عَظِيمٌ يَا بَطَلُ!')"></div>
+    </div>
+    <div class="pb"><span>🍎 أضف قاعدة ذهبية:</span><button class="bv" onclick="rb('t2')">🔊 اقرأ قاعدتي</button></div>
+    <textarea id="t2" oninput="sv(this)" placeholder="اكتب قاعدتك..."></textarea>
+  </section>
+
+  <section class="sl">
+    <div class="rh"><h2 style="color:#14532d;margin:0;">📍 محطات النمو والمكتبة الرقمية</h2><button class="bv" onclick="spk('مَرْحَباً بِكُمْ فِي الْمَكْتَبَةِ الرَّقْمِيَّةِ! اخْتَرْ أَيَّ كِتَابٍ لِتَقْرَأَ الْقِصَّةَ بِنَفْسِكَ، ثُمَّ اسْتَمِعْ إِلَى الْمُلَخَّصِ بِصَوْتِي وَأَجِبْ عَنِ السُّؤَالِ!')">🔊 شرح المكتبة</button></div>
+    <div class="g3">
+      <div class="mc" onclick="go(4)">🌱<h3>1. البذرة</h3><p>المطالعة والمفردات</p></div>
+      <div class="mc" onclick="go(5)">🌿<h3>2. الجذور</h3><p>تفكيك القصة</p></div>
+      <div class="mc" onclick="go(6)">🌴<h3>3. الساق</h3><p>الإنتاج الكتابي</p></div>
+      <div class="mc" onclick="go(8)">🌸<h3>4. الزهرة</h3><p>الإبداع الفني</p></div>
+      <div class="mc" onclick="go(9)">🍎<h3>5. الثمرة</h3><p>النشر</p></div>
+      <div class="mc" onclick="go(10)">🌾<h3>6. السنبلة</h3><p>التقويم</p></div>
+    </div>
+    <div class="lb">
+      <h3 style="margin:0 0 4px;">📚 المكتبة الرقمية – اضغط على الكتاب لقراءة القصة كاملة</h3>
+      <p style="margin:0;font-size:0.86rem;color:#fde68a;">(يقرأ التلميذ القصة كاملة، ويقدّم «رِفْق» الملخص الصوتي الفصيح وتحدّي الفهم)</p>
+      <div class="bg">
+        <div class="bi" onclick="os(0)">🐇 أليس في بلاد العجائب</div>
+        <div class="bi" onclick="os(1)">🏺 علي بابا والأربعون لصاً</div>
+        <div class="bi" onclick="os(2)">🪔 علاء الدين والمصباح</div>
+        <div class="bi" onclick="os(3)">🏝️ روبنسون كروزو</div>
+        <div class="bi" onclick="os(4)">🐺 ليلى والذئب</div>
+        <div class="bi" onclick="os(5)">⛵ السندباد البحري</div>
+        <div class="bi" onclick="os(6)">🍎 بياض الثلج</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sl">
+    <div class="rh"><h2 style="color:#14532d;margin:0;">🌱 ① البذرة – إثارة الدافعية</h2><button class="bv" onclick="spk('انْقُرْ عَلَى الْكَلِمَاتِ لِتَسْمَعَ مَعْنَاهَا بِالْفُصْحَى.')">🔊 تعليمة</button></div>
+    <div>
+      <button class="chip" onclick="spk('الشَّامِخُ: مَعْنَاهُ الْمُرْتَفِعُ وَالْعَالِي الْبِنَاءِ.')">الشَّامِخُ</button>
+      <button class="chip" onclick="spk('تَنْبَثِقُ: مَعْنَاهَا تَخْرُجُ وَتَتَدَفَّقُ بِغَزَارَةٍ.')">تَنْبَثِقُ</button>
+      <button class="chip" onclick="spk('الْحَنَايَا: هِيَ الْقَنَاطِرُ الْحَجَرِيَّةُ الْقَدِيمَةُ لِنَقْلِ الْمَاءِ.')">الْحَنَايَا</button>
+      <button class="chip" onclick="spk('الْجَوْفِيَّةُ: أَيِ الْمِيَاهُ الْمَخْزُونَةُ فِي بَاطِنِ الأَرْضِ.')">الْجَوْفِيَّةُ</button>
+      <button class="chip" onclick="spk('بِعَقْلَانِيَّةٍ: مَعْنَاهَا بِحِكْمَةٍ وَتَرْشِيدٍ دُونَ إِسْرَافٍ.')">بِعَقْلَانِيَّةٍ</button>
+    </div>
+    <div class="pb"><span>✏️ ضعها في جمل مفيدة:</span><button class="bv" onclick="rb('t4')">🔊 اسمع جملي</button></div>
+    <textarea id="t4" oninput="sv(this)" placeholder="اكتب جملاً مفيدة..."></textarea>
+  </section>
+
+  <section class="sl">
+    <div class="rh"><h2 style="color:#0f5132;margin:0;">🌿 ② الجذور – الفهم والتفكيك</h2><button class="bv" onclick="spk('حَلِّلِ الْقِصَّةَ إِلَى الشَّخْصِيَّاتِ وَالزَّمَانِ وَالْمَكَانِ وَالْعُقْدَةِ.')">🔊 شرح</button></div>
+    <div class="g3"><div class="ic"><h3>👤 من وأين؟</h3><p>الشخصيات والزمان والمكان</p></div><div class="ic"><h3>🔗 العقدة؟</h3><p>المشكلة المحورية</p></div><div class="ic"><h3>🪜 سلم الأسئلة</h3><p>لماذا؟ وما رأيك؟</p></div></div>
+    <div class="pb"><span>🍎 تحليل القصة:</span><button class="bv" onclick="rb('t5')">🔊 اقرأ تحليلي</button></div>
+    <textarea id="t5" oninput="sv(this)" placeholder="اكتب تحليلك..."></textarea>
+  </section>
+
+  <section class="sl">
+    <div class="rh"><h2 style="color:#0369a1;margin:0;">🌴 ③ الساق – الإنتاج الكتابي</h2><button class="bv" onclick="spk('أَعِدِ السَّرْدَ بِأُسْلُوبِكَ وَاكْتُبْ نِهَايَةً جَدِيدَةً.')">🔊 توجيه</button></div>
+    <div class="pb"><span>🍎 أعد السرد:</span><button class="bv" onclick="rb('t6')">🔊 استمع لإنتاجي</button></div>
+    <textarea id="t6" oninput="sv(this)" placeholder="كان يا ما كان..."></textarea>
+  </section>
+
+  <section class="sl">
+    <div class="rh"><h2 style="color:#1e293b;margin:0;">💬 التدوين الذكي</h2><button class="bv" onclick="spk('اكْتُبْ أَمْراً ذَكِيّاً وَاضِحاً لِلذَّكَاءِ الاصْطِنَاعِيِّ.')">🔊 شرح</button></div>
+    <div class="pb"><span>🍎 أمرك الذكي:</span><button class="bv" onclick="rb('t7')">🔊 اقرأ أمري</button></div>
+    <textarea id="t7" oninput="sv(this)" placeholder="اكتب أمرك..."></textarea>
+  </section>
+
+  <section class="sl">
+    <div class="rh"><h2 style="color:#9d174d;margin:0;">🌸 ④ الزهرة – الإبداع الفني</h2><button class="bv" onclick="spk('صِفِ الْمَشْهَدَ الْفَنِّيَّ وَالأَلْوَانَ وَالشَّخْصِيَّاتِ.')">🔊 توجيه</button></div>
+    <div class="pb"><span>🍎 وصف المشهد:</span><button class="bv" onclick="rb('t8')">🔊 اسمع الوصف</button></div>
+    <textarea id="t8" oninput="sv(this)" placeholder="صف المشهد..."></textarea>
+  </section>
+
+  <section class="sl">
+    <div class="rh"><h2 style="color:#1e3a8a;margin:0;">🍎 ⑤ الثمرة – النشر</h2><button class="bv" onclick="spk('شَارِكْ إِبْدَاعَكَ مَعَ زُمَلَائِكَ فِي مَدْرَسَةِ عَيْنْ مْزِيغْ.')">🔊 توجيه</button></div>
+    <div class="pb"><span>🍎 مقدمة كتابي:</span><button class="bv" onclick="rb('t9')">🔊 اسمع المقدمة</button></div>
+    <textarea id="t9" oninput="sv(this)" placeholder="مرحباً بكم في كتابي..."></textarea>
+  </section>
+
+  <section class="sl">
+    <div class="rh"><h2 style="color:#0f766e;margin:0;">🌾 ⑥ السنبلة – التقويم</h2><button class="bv" onclick="spk('التَّخْطِيطُ، التَّنْفِيذُ، التَّحْلِيلُ، وَالتَّحْسِينُ.')">🔊 توجيه</button></div>
+    <div class="pb"><span>🍎 خطة مشروعي القادم:</span><button class="bv" onclick="rb('t10')">🔊 اقرأ خطتي</button></div>
+    <textarea id="t10" oninput="sv(this)" placeholder="ما هدفك القادم؟"></textarea>
+  </section>
+
+  <section class="sl">
+    <div class="rh"><h2 style="color:#14532d;margin:0;">💻 الأركان الرقمية التفاعلية</h2><button class="bv" onclick="spk('اسْتَكْشِفِ الأَرْكَانَ الرَّقْمِيَّةَ التَّفَاعُلِيَّةَ.')">🔊 شرح</button></div>
+    <div class="g3">
+      <div class="ic"><h3>🗺️ الملاحة</h3><a class="eb" style="background:#16a34a;" href="https://google.com" target="_blank">Google Earth</a></div>
+      <div class="ic"><h3>🧩 البرمجة</h3><a class="eb" style="background:#f59e0b;color:#000;" href="https://mit.edu" target="_blank">Scratch</a></div>
+      <div class="ic"><h3>🛡️ الأمان</h3><a class="eb" style="background:#dc2626;" href="https://withgoogle.com" target="_blank">Interland</a></div>
+    </div>
+  </section>
+
+  <section class="sl">
+    <div class="rh"><h2 style="color:#14532d;margin:0;">🧪 مختبر «ماذا لو؟»</h2><button class="bv" onclick="spk('مَاذَا لَوْ كَانَتْ سَاعَةُ الأَرْنَبِ آلَةً لِلزَّمَنِ؟ أَكْمِلِ الْحِكَايَةَ!')">🔊 تحدي</button></div>
+    <div class="ic"><h3>🐇 ماذا لو كانت ساعة الأرنب آلة للزمن؟</h3><textarea id="t12" oninput="sv(this)" placeholder="أكمل الحكاية..."></textarea><button class="bv" style="margin-top:6px;" onclick="rb('t12')">🔊 اسمع حكايتي</button></div>
+  </section>
+
+  <section class="sl">
+    <div class="rh"><h2 style="color:#14532d;margin:0;">📊 لوحة المعلم (الأستاذة فاتن المنّاعي)</h2><button class="bv" onclick="spk('لَوْحَةُ تَقْيِيمِ الْمُعَلِّمِ لِقِسْمِ السَّنَةِ السَّادِسَةِ بِمَدْرَسَةِ عَيْنْ مْزِيغْ.')">🔊 شرح</button></div>
+    <div class="g2">
+      <div class="ic"><h3>🌱 البذرة والجذور</h3><div class="st" onclick="rs(event,this)"><span>★</span><span>★</span><span>★</span><span>★</span></div></div>
+      <div class="ic"><h3>🌴 الساق</h3><div class="st" onclick="rs(event,this)"><span>★</span><span>★</span><span>★</span><span>★</span></div></div>
+      <div class="ic"><h3>🌸 الزهرة</h3><div class="st" onclick="rs(event,this)"><span>★</span><span>★</span><span>★</span><span>★</span></div></div>
+      <div class="ic"><h3>🍎 الثمرة والسنبلة</h3><div class="st" onclick="rs(event,this)"><span>★</span><span>★</span><span>★</span><span>★</span></div></div>
+    </div>
+  </section>
+
+  <section class="sl">
+    <div class="hb">
+      <div class="tag">⭐ المحطة الختامية</div>
+      <h1 style="color:#14532d;">من النص الجامد إلى الإبداع الحي</h1>
+      <div class="qb">« أنتم الشجرة التي تربط الأرض بالسماء. 🌳✨ »</div>
+                            <button class="bv" onclick="spk('مُبَارَكٌ لَكُمْ يَا أَبْطَالَ مَدْرَسَةِ عَيْنْ مْزِيغْ! أَنْتُمُ الشَّجَرَةُ الَّتِي تَرْبِطُ الأَرْضَ بِالسَّمَاءِ!')">🔊 كلمة التتويج</button>
+    </div>
+  </section>
+</div>
+
+<div class="mo" id="mo" onclick="if(event.target===this) cs()">
+  <div class="mb">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--gold);padding-bottom:8px;">
+      <h2 id="stt" style="margin:0;color:var(--em);font-size:1.2rem;"></h2>
+      <button onclick="cs()" style="background:#dc2626;color:#fff;border:none;border-radius:8px;padding:5px 10px;font-weight:bold;cursor:pointer;">✕ إغلاق</button>
+    </div>
+    <p style="margin:8px 0 0;font-weight:bold;color:#475569;">📖 اقرأ القصة بتأنٍّ أيها البطل:</p>
+    <div class="sr" id="stb"></div>
+    <div class="sbx">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+        <strong style="color:#065f46;">🤖 ملخص «رِفْق» والعبرة المستفادة:</strong>
+        <button class="bv" id="sts">🔊 استمع لملخص رِفْق</button>
+      </div>
+      <p id="stst" style="margin:6px 0 0;color:#064e3b;font-weight:600;"></p>
+    </div>
+    <div class="qbx">
+      <strong style="color:#854d0e;">🎯 تحدّي الفهم السريع:</strong>
+      <p id="stq" style="margin:6px 0;font-weight:bold;"></p>
+      <div id="sto"></div>
+    </div>
+  </div>
+</div>
+
+<div class="af">
+  <span id="srq">🎙️ <strong>صوت رِفْق الفصيح</strong></span>
+  <div style="display:flex;align-items:center;gap:6px;">
+    <select id="vp" class="vs"></select>
+    <button class="bst" onclick="stp()">⏹ إيقاف</button>
+  </div>
+</div>
+
+<script>
+const ST=[
+{t:"🐇 أَلِيسُ فِي بِلَادِ الْعَجَائِبِ",b:"بَيْنَمَا كَانَتْ أَلِيسُ تَجْلِسُ تَحْتَ شَجَرَةٍ ظَلِيلَةٍ فِي الْحَدِيقَةِ، مَرَّ أَمَامَهَا أَرْنَبٌ أَبْيَضُ يَرْتَدِي صُدْرَةً أَنِيقَةً وَيَنْظُرُ إِلَى سَاعَتِهِ وَيَقُولُ: «يَا إِلَهِي، لَقَدْ تَأَخَّرْتُ كَثِيراً!». تَبِعَتْهُ أَلِيسُ بِفُضُولٍ إِلَى جُحْرٍ عَمِيقٍ، فَوَجَدَتْ نَفْسَهَا فِي عَالَمٍ عَجِيبٍ تَتَحَدَّثُ فِيهِ الزُّهُورُ وَتَتَغَيَّرُ فِيهِ الأَحْجَامُ، فَتَعَلَّمَتْ كَيْفَ تُفَكِّرُ بِهَدُوءٍ لِتَجِدَ طَرِيقَ الْعَوْدَةِ.",s:"مُلَخَّصُ الْقِصَّةِ: تُعَلِّمُنَا قِصَّةُ أَلِيسَ أَنَّ الْفُضُولَ الْمَعْرِفِيَّ وَالتَّفْكِيرَ الْهَادِئَ يُسَاعِدَانِنَا عَلَى حَلِّ الأَلْغَازِ وَاكْتِشَافِ الْجَدِيدِ.",q:"مَاذَا كَانَ يَحْمِلُ الأَرْنَبُ الأَبْيَضُ؟",o:[{t:"سَاعَةً",k:1},{t:"مِظَلَّةً",k:0}]},
+{t:"🏺 عَلِي بَابَا وَالأَرْبَعُونَ لِصًّا",b:"كَانَ عَلِي بَابَا حَطَّاباً فَقِيراً وَأَمِيناً يَعِيشُ فِي قَرْيَةٍ هَادِئَةٍ. وَفِي أَحَدِ الأَيَّامِ، بَيْنَمَا كَانَ يَجْمَعُ الْحَطَبَ فِي الْغَابَةِ، سَمِعَ زَعِيمَ اللُّصُوصِ يَقِفُ أَمَامَ صَخْرَةٍ كَبِيرَةٍ وَيَقُولُ: «افْتَحْ يَا سِمْسِمُ!»، فَانْفَتَحَتْ مَغَارَةٌ مَلِيئَةٌ بِالْكُنُوزِ. اسْتَخْدَمَ عَلِي بَابَا ذَكَاءَهُ وَأَمَانَتَهُ لِمُسَاعَدَةِ الْفُقَرَاءِ وَحِمَايَةِ قَرْيَتِهِ مِنْ شَرِّ اللُّصُوصِ.",s:"مُلَخَّصُ الْقِصَّةِ: الأَمَانَةُ وَالذَّكَاءُ وَحُبُّ الْخَيْرِ لِلنَّاسِ أَغْلَى مِنْ كُلِّ كُنُوزِ الدُّنْيَا.",q:"مَا الْعِبَارَةُ الَّتِي تَفْتَحُ الْمَغَارَةَ؟",o:[{t:"افْتَحْ يَا سِمْسِمُ",k:1},{t:"أَغْلِقْ يَا بَابُ",k:0}]},
+{t:"🪔 عَلَاءُ الدِّينِ وَالْمِصْبَاحُ السِّحْرِيُّ",b:"عَثَرَ الْفَتَى النَّشِيطُ عَلَاءُ الدِّينِ عَلَى مِصْبَاحٍ نُحَاسِيٍّ قَدِيمٍ دَاخِلَ كَهْفٍ مُظْلِمٍ. وَعِنْدَمَا مَسَحَ الْغُبَارَ عَنْهُ، خَرَجَ مَارِدٌ عِمْلَاقٌ يُلَبِّي الأُمْنِيَاتِ. لَمْ يَعْتَمِدْ عَلَاءُ الدِّينِ عَلَى السِّحْرِ وَحْدَهُ، بَلِ اسْتَعَانَ بِعَقْلِهِ وَشَجَاعَتِهِ لِيَنْشُرَ الْعَدْلَ وَيُسَاعِدَ الْمُحْتَاجِينَ فِي مَدِينَتِهِ.",s:"الْعِبْرَةُ يَا أَبْطَالُ: الإِرَادَةُ وَالاجْتِهَادُ وَالْعَقْلُ السَّلِيمُ هِيَ الْمِصْبَاحُ الْحَقِيقِيُّ الَّذِي يُحَقِّقُ الأَحْلَامَ.",q:"بِمَاذَا اسْتَعَانَ عَلَاءُ الدِّينِ لِنَشْرِ الْعَدْلِ؟",o:[{t:"بِعَقْلِهِ وَشَجَاعَتِهِ",k:1},{t:"بِالْكَسَلِ",k:0}]},
+{t:"🏝️ رُوبِنْسُون كْرُوزُو",b:"تَحَطَّمَتْ سَفِينَةُ رُوبِنْسُون كْرُوزُو بِسَبَبِ عَاصِفَةٍ بَحْرِيَّةٍ عَنِيفَةٍ، فَنَجَا وَحْدَهُ عَلَى جَزِيرَةٍ نَائِيَةٍ. لَمْ يَسْتَسْلِمْ لِلْيَأْسِ، بَلْ بَنَى كُوخاً مِنَ الأَخْشَابِ، وَزَرَعَ الْحُبُوبَ، وَصَنَعَ أَدَوَاتِهِ بِيَدِهِ، وَدَوَّنَ يَوْمِيَّاتِهِ بِانْتِظَامٍ حَتَّى عَادَ إِلَى وَطَنِهِ سَالِماً.",s:"مُلَخَّصُ الْقِصَّةِ: تُعَلِّمُنَا هَذِهِ الْقِصَّةُ الصَّبْرَ وَالتَّخْطِيطَ وَالاعْتِمَادَ عَلَى النَّفْسِ عِنْدَ مُوَاجَهَةِ الصِّعَابِ.",q:"كَيْفَ تَغَلَّبَ رُوبِنْسُون كْرُوزُو عَلَى الْعُزْلَةِ؟",o:[{t:"بِالْعَمَلِ وَالتَّخْطِيطِ",k:1},{t:"بِالْيَأْسِ",k:0}]},
+{t:"🐺 لَيْلَى وَالذِّئْبُ",b:"طَلَبَتِ الأُمُّ مِنْ لَيْلَى أَنْ تَحْمِلَ سَلَّةَ الطَّعَامِ وَالدَّوَاءِ إِلَى جَدَّتِهَا الْمَرِيضَةِ فِي الْغَابَةِ، وَأَوْصَتْهَا أَلَّا تُكَلِّمَ الْغُرَبَاءَ. نَسِيَتْ لَيْلَى النَّصِيحَةَ وَأَخْبَرَتِ الذِّئْبَ الْمَاكِرَ بِمَكَانِ بَيْتِ جَدَّتِهَا، فَسَبَقَهَا إِلَيْهِ، لَكِنَّ الْحَطَّابَ الشُّجَاعَ أَنْقَذَهُمَا فِي الْوَقْتِ الْمُنَاسِبِ.",s:"الْحِكْمَةُ مِنَ الْقِصَّةِ: طَاعَةُ الْوَالِدَيْنِ وَالْحَذَرُ مِنَ الْغُرَبَاءِ يَحْمِيَانِنَا مِنَ الأَخْطَارِ.",q:"مَنْ أَنْقَذَ لَيْلَى وَجَدَّتَهَا مِنَ الذِّئْبِ؟",o:[{t:"الْحَطَّابُ الشُّجَاعُ",k:1},{t:"الصَّيَّادُ",k:0}]},
+{t:"⛵ السِّنْدِبَادُ الْبَحْرِيُّ",b:"أَبْحَرَ السِّنْدِبَادُ فِي سَبْعِ رِحْلَاتٍ عَبْرَ الْمُحِيطَاتِ، وَوَاجَهَ الأَمْوَاجَ الْعَاتِيَةَ وَالْجُزُرَ الْمَجْهُولَةَ. وَفِي كُلِّ مُغَامَرَةٍ كَانَ يُدَوِّنُ مَا يُشَاهِدُهُ مِنْ عَجَائِبِ الطَّبِيعَةِ وَيَتَغَلَّبُ عَلَى الْمَخَاطِرِ بِالشَّجَاعَةِ وَحُسْنِ التَّصَرُّفِ.",s:"مُلَخَّصُ الْقِصَّةِ: رِحْلَاتُ السِّنْدِبَادِ تَدْعُونَا إِلَى حُبِّ الاسْتِكْشَافِ وَالْمُثَابَرَةِ وَتَدْوِينِ الْمَعَارِفِ.",q:"كَمْ رِحْلَةً قَامَ بِهَا السِّنْدِبَادُ؟",o:[{t:"سَبْعَ رِحْلَاتٍ",k:1},{t:"رِحْلَتَيْنِ",k:0}]},
+{t:"🍎 بَيَاضُ الثَّلْجِ",b:"هَرَبَتْ بَيَاضُ الثَّلْجِ إِلَى الْغَابَةِ الْخَضْرَاءِ، فَوَجَدَتْ كُوخاً صَغِيراً يَعِيشُ فِيهِ سَبْعَةُ أَقْزَامٍ طَيِّبُونَ. تَعَاوَنَتْ مَعَهُمْ فِي تَرْتِيبِ الْبَيْتِ وَنَشْرِ الْبَهْجَةِ، وَبِفَضْلِ طِيبَةِ قَلْبِهَا وَمَحَبَّةِ أَصْدِقَائِهَا انْتَصَرَ الْخَيْرُ عَلَى الْحَسَدِ.",s:"مُلَخَّصُ الْحِكَايَةِ: التَّعَاوُنُ وَالصَّدَاقَةُ الصَّادِقَةُ وَنَقَاءُ الْقَلْبِ تَصْنَعُ السَّعَادَةَ دَائِماً.",q:"كَمْ عَدَدُ الأَقْزَامِ الطَّيِّبِينَ؟",o:[{t:"سَبْعَةُ أَقْزَامٍ",k:1},{t:"ثَلَاثَةُ أَقْزَامٍ",k:0}]}
+];
+let cur=0;const sl=document.querySelectorAll('.sl'),ni=document.querySelectorAll('.ni');
+function go(i){if(i<0||i>=sl.length)return;sl[cur].classList.remove('active');ni[cur].classList.remove('active');cur=i;sl[cur].classList.add('active');ni[cur].classList.add('active');document.getElementById('pi').innerText=(cur+1)+' / '+sl.length;document.getElementById('sb').classList.remove('open');window.scrollTo(0,0);}
+function tg(){document.getElementById('sb').classList.toggle('open');}
+function os(i){const s=ST[i];document.getElementById('stt').innerText=s.t;document.getElementById('stb').innerText=s.b;document.getElementById('stst').innerText=s.s;document.getElementById('sts').onclick=()=>spk(s.s);document.getElementById('stq').innerText=s.q;const d=document.getElementById('sto');d.innerHTML='';s.o.forEach(x=>{const b=document.createElement('button');b.className='ob';b.innerText=x.t;b.onclick=()=>{b.classList.add(x.k?'ok':'no');spk(x.k?'أَحْسَنْتَ أَيُّهَا الْبَطَلُ! إِجَابَةٌ صَحِيحَةٌ!':'حَاوِلْ مَرَّةً أُخْرَى يَا بَطَلُ!');};d.appendChild(b);});document.getElementById('mo').style.display='flex';}
+function cs(){document.getElementById('mo').style.display='none';stp();}
+let av=[];function lv(){if(!('speechSynthesis'in window))return;av=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('ar')&&!v.lang.toLowerCase().includes('ks'));const p=document.getElementById('vp');p.innerHTML='';if(!av.length){const o=document.createElement('option');o.text='العربية الفصحى';p.add(o);}else av.forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.text=v.name.replace(/Microsoft|Google|Android/g,'').trim();p.add(o);});}
+function spk(t){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const c=t.replace(/عين مزيغ/g,"عَيْنْ مْزِيغْ").replace(/رفق/g,"رِفْقْ");document.getElementById('srq').innerHTML='🔊 <strong>رِفْق يَتَحَدَّثُ...</strong>';const u=new SpeechSynthesisUtterance(c);u.lang='ar-SA';u.pitch=0.94;u.rate=0.88;const i=document.getElementById('vp').value;if(av[i])u.voice=av[i];u.onend=()=>document.getElementById('srq').innerHTML='🎙️ <strong>صوت رِفْق الفصيح</strong>';speechSynthesis.speak(u);}
+function stp(){if('speechSynthesis'in window)speechSynthesis.cancel();document.getElementById('srq').innerHTML='⏹ <strong>تم الإيقاف</strong>';}
+function rb(id){const v=document.getElementById(id).value.trim();spk(v||'اكْتُبْ فِكْرَتَكَ أَوَّلاً يَا بَطَلُ لِأَقْرَأَهَا بِصَوْتِي!');}
+function sv(e){localStorage.setItem('d_'+e.id,e.value);}
+window.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('textarea[id]').forEach(e=>{const s=localStorage.getItem('d_'+e.id);if(s)e.value=s;}));
+function rs(e,c){if(e.target.tagName!=='SPAN')return;const s=Array.from(c.querySelectorAll('span')),x=s.indexOf(e.target);s.forEach((z,i)=>z.classList.toggle('on',i<=x));spk('أَحْسَنْتَ أَيُّهَا الْبَطَلُ! تَمَّ مَنْحُ '+(x+1)+' نُجُومٍ!');}
+if('speechSynthesis'in window){lv();speechSynthesis.onvoiceschanged=lv;}
+</script>
+</body>
+</html>
