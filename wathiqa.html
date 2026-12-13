@@ -10,7 +10,7 @@
   body { margin: 0; padding: 14px; background: #eef4f1; color: #1c2e22; line-height: 1.65; }
   .print-bar { max-width: 800px; margin: 0 auto 14px auto; background: #073f30; color: #fff; padding: 12px 16px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; border: 2px solid #d99b26; }
   .btn-pdf { background: #d99b26; color: #1c1917; border: none; padding: 10px 20px; border-radius: 10px; font-weight: bold; font-size: 1rem; cursor: pointer; }
-  .sheet { max-width: 800px; margin: 0 auto 20px auto; background: #fff; border: 3px solid #0b5d47; border-radius: 14px; padding: 20px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+  .sheet { max-width: 800px; margin: 0 auto 20px auto; background: #fff; border: 3px solid #0b5d47; border-radius: 14px; padding: 20px; }
   .banner { background: linear-gradient(135deg, #073f30, #0b5d47); color: #fff; padding: 16px; border-radius: 10px; text-align: center; border-bottom: 4px solid #d99b26; margin-bottom: 14px; }
   .pill { display: inline-block; background: #d99b26; color: #1c1917; font-weight: bold; padding: 3px 14px; border-radius: 20px; font-size: 0.85rem; margin-bottom: 6px; }
   .banner h1 { margin: 4px 0; font-size: 1.45rem; }
@@ -20,7 +20,6 @@
   table { width: 100%; border-collapse: collapse; margin-top: 8px; }
   th { background: #073f30; color: #fff; padding: 9px; text-align: right; font-size: 0.95rem; }
   td { border: 1px solid #cbd5e1; padding: 9px; vertical-align: top; font-size: 0.92rem; }
-  tr:nth-child(even) td { background: #f8faf9; }
   .go-btn { display: inline-block; background: #d99b26; color: #1c1917; text-decoration: none; font-weight: bold; padding: 5px 12px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 4px; }
   .url { display: block; direction: ltr; text-align: left; font-size: 0.78rem; color: #0b5d47; word-break: break-all; }
   .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-top: 8px; }
@@ -29,11 +28,7 @@
   .links-box { background: #073f30; color: #fff; border: 2px solid #d99b26; border-radius: 10px; padding: 14px; margin-top: 14px; }
   .links-box a { color: #fde68a; font-weight: bold; direction: ltr; display: inline-block; word-break: break-all; }
   .foot { text-align: center; font-size: 0.85rem; color: #475569; margin-top: 12px; border-top: 1px solid #cbd5e1; padding-top: 8px; }
-  @media print {
-    body { background: #fff; padding: 0; }
-    .print-bar { display: none; }
-    .sheet { box-shadow: none; margin: 0; max-width: 100%; page-break-after: always; }
-  }
+  @media print { body { background: #fff; padding: 0; } .print-bar { display: none; } .sheet { margin: 0; max-width: 100%; page-break-after: always; } }
 </style>
 </head>
 <body>
@@ -53,7 +48,7 @@
 
   <div class="sec-title">أولاً: الرؤية البيداغوجية والهدف العام للمشروع</div>
   <div class="box-gold">
-    يقوم المشروع على بناء <strong>بيئة رقمية متكاملة ومجانية</strong> تتيح لتلاميذ الوسط الريفي والجبلي بمدرسة <strong>عَيْن مْزِيغ</strong> الانتقال من التلقي الصامت للنصوص إلى القراءة الفاهمة والإنتاج الكتابي والرقمي المبدع، بمرافقة المساعد الذكي الناطق بالعربية الفصحى <strong>«رِفْق»</strong>، ووفق مقاربة البيداغوجيا الفارقية (<strong>«أتعلم على وتيرتي»</strong>).
+    يقوم المشروع على بناء <strong>بيئة رقمية متكاملة ومجانية</strong> تتيح لتلاميذ الوسط الريفي والجبلي بمدرسة <strong>عَيْن مْزِيغ</strong> — بمن فيهم التلاميذ <strong>ذوو صعوبات التعلم، فرط الحركة (ADHD)، والصعوبات النفسية</strong> — الانتقال من التلقي الصامت للنصوص إلى القراءة الفاهمة والإنتاج الكتابي والرقمي المبدع، بمرافقة المساعد الذكي الناطق بالعربية الفصحى <strong>«رِفْق»</strong> ووفق مقاربة <strong>«أتعلم على وتيرتي»</strong>.
   </div>
 
   <div class="sec-title">ثانياً: فهرس مكونات المشروع والروابط المباشرة للمعاينة</div>
@@ -72,25 +67,28 @@
         <td>مرفق بصيغة <strong>PDF</strong> ضمن ملف التقديم الرسمي.</td>
       </tr>
       <tr>
-        <td><strong>2. الدليل التفاعلي الناطق للمطالعة</strong></td>
+        <td><strong>2. الدليل التفاعلي الناطق</strong></td>
         <td>بوابة منهجية بعنوان <em>«المطالعة بذرة والكتابة ثمرتها»</em> تضم 15 محطة تفاعلية ومكتبة رقمية بـ 7 قصص مضبوطة بالشكل يقرأها التلميذ، مع ملخصات صوتية وتحديات فهم بصوت «رِفْق».</td>
         <td>
           <a class="go-btn" href="https://github.io" target="_blank">افتح الدليل التفاعلي</a>
-          <span class="url">https://github.io</span>
+          <span class="url">manaifeten29676044-oss.github.io/rifq/dalil.html</span>
         </td>
       </tr>
       <tr>
         <td><strong>3. الدرس التفاعلي التطبيقي</strong></td>
-        <td>تطبيق ميداني لنص <em>«رحلة علمية إلى نبع زغوان»</em> يدمج القراءة الجهرية، القاموس الصوتي كلمةً بكلمة، مساري التعلم الفارقي (الأخضر والأصفر)، وجسور العلوم واللغات.</td>
+        <td>تطبيق ميداني لنص <em>«رحلة علمية إلى نبع زغوان»</em> يدمج القراءة الجهرية، القاموس الصوتي كلمةً بكلمة، مساري التعلم الفارقي، وجسور العلوم واللغات.</td>
         <td>
           <a class="go-btn" href="https://github.io" target="_blank">افتح الدرس التفاعلي</a>
-          <span class="url">https://github.io</span>
+          <span class="url">manaifeten29676044-oss.github.io/rifq/</span>
         </td>
       </tr>
       <tr>
-        <td><strong>4. كراس التلميذ والبطاقة التقنية</strong></td>
-        <td>عُدّة ورقية ورقمية داعمة (<em>«أتعلم على وتيرتي»</em>) تراعي الفروق الفردية، مرفقة بالبطاقة التقنية لتفعيل «رِفْق» وميثاق الأمان السيبراني للأطفال.</td>
-        <td>مرفقان ضمن وثائق الترشح (انظر الصفحة الموالية).</td>
+        <td><strong>4. كراس التلميذ والملصق التعريفي</strong></td>
+        <td>كراس <em>«أتعلم على وتيرتي»</em> الورقي الدامج بالمسارات الثلاثة، مرفق بالبطاقة المنهجية والملصق التعريفي بهوية المشروع.</td>
+        <td>
+          <a class="go-btn" href="https://github.io" target="_blank">افتح كراس التلميذ</a>
+          <span class="url">manaifeten29676044-oss.github.io/rifq/korras.html</span>
+        </td>
       </tr>
     </tbody>
   </table>
@@ -106,26 +104,22 @@
 
   <div class="sec-title">أولاً: آلية التفعيل التقني وتكافؤ الفرص في الوسط الريفي</div>
   <div class="box-gold">
-    صُمّم المساعد الذكي <strong>«رِفْق»</strong> وفُعّل عبر منصة ويب تفاعلية خفيفة ومفتوحة المصدر تعمل مباشرة على أي متصفح هاتف أو حاسوب دون الحاجة لتثبيت تطبيقات أو اشتراكات مادية، مما يضمن ولوجاً عادلاً ومجانياً لتلاميذ الوسط الريفي والجبلي بمدرسة <strong>عَيْن مْزِيغ</strong> وأوليائهم.
+    صُمّم المساعد الذكي <strong>«رِفْق»</strong> وفُعّل عبر تطبيق ويب تفاعلي خفيف ومفتوح المصدر يعمل مباشرة على أي متصفح هاتف أو حاسوب دون الحاجة لتثبيت تطبيقات أو اشتراكات مادية، مما يضمن ولوجاً عادلاً ومجانياً لتلاميذ الوسط الريفي والجبلي بمدرسة <strong>عَيْن مْزِيغ</strong> وأوليائهم.
   </div>
 
   <div class="sec-title">ثانياً: محاور الإدماج البيداغوجي داخل الحصة وخارجها</div>
   <div class="grid-2">
     <div class="card-item"><strong>1. المرافقة القرائية السليمة</strong>ينطق «رِفْق» النصوص المضبوطة بالشكل الكامل باللغة العربية الفصحى، مما يمكّن المتعلم من محاكاة النطق السليم وتجاوز الخجل أثناء القراءة الجهرية.</div>
     <div class="card-item"><strong>2. القاموس الصوتي الفوري</strong>يتيح للتلميذ النقر على المفردات الجديدة داخل النص لسماع معناها وشرحها كلمةً بكلمة، مما يثري رصيده المعجمي ويعزز الفهم الذاتي.</div>
-    <div class="card-item"><strong>3. التعلم الفارقي (الأخضر والأصفر)</strong>يرافق المتعثرين بالتوجيه والتلميحات الذكية في المسار الأخضر، ويقرأ بصوته كتابات المتميزين في المسار الأصفر لتعزيز ثقتهم بأنفسهم.</div>
+    <div class="card-item"><strong>3. التعلم الفارقي (الأخضر والأصفر والذهبي)</strong>يرافق ذوي صعوبات التعلم وفرط الحركة بالتوجيه والتلميحات الذكية، ويقرأ بصوته كتابات المبدعين لتعزيز ثقتهم بأنفسهم.</div>
     <div class="card-item"><strong>4. المواطنة الرقمية والأمان السيبراني</strong>يُقدَّم «رِفْق» كمساعد ذكي داعم للتفكير وليس بديلاً عن إبداع التلميذ، مع الالتزام بميثاق الأمان السيبراني وحماية المعطيات الشخصية للأطفال.</div>
-  </div>
-
-  <div class="sec-title">ثالثاً: التكامل مع العُدّة التربوية والبيئة المحلية</div>
-  <div class="box-gold">
-    يتكامل المساعد الذكي <strong>«رِفْق»</strong> مع كراس التلميذ <em>«أتعلم على وتيرتي»</em> والدليل التفاعلي <em>«المطالعة بذرة والكتابة ثمرتها»</em> لتحويل القراءة من فعلٍ استهلاكي إلى فعلٍ إنتاجي إبداعي يربط التعلم ببيئة التلميذ المحلية (نبع زغوان) ويمتد إلى الأسرة عبر حقيبة المطالعة العائلية.
   </div>
 
   <div class="links-box">
     <div style="color:#fde68a;font-weight:bold;margin-bottom:6px;text-align:center;">الروابط المباشرة للبيئة الرقمية المتكاملة (قابلة للنقر المباشر)</div>
-    <p style="margin:4px 0;"><strong>1. الدرس التفاعلي التطبيقي (رحلة علمية إلى نبع زغوان):</strong><br><a href="https://github.io" target="_blank">https://github.io</a></p>
-    <p style="margin:4px 0;"><strong>2. الدليل التفاعلي الناطق بالقصص السبع (المطالعة بذرة والكتابة ثمرتها):</strong><br><a href="https://github.io" target="_blank">https://github.io</a></p>
+    <p style="margin:6px 0;"><strong>1. الدرس التفاعلي التطبيقي (رحلة علمية إلى نبع زغوان):</strong><br><a href="https://github.io" target="_blank">https://github.io</a></p>
+    <p style="margin:6px 0;"><strong>2. الدليل التفاعلي الناطق بالقصص السبع (المطالعة بذرة والكتابة ثمرتها):</strong><br><a href="https://github.io" target="_blank">https://github.io</a></p>
+    <p style="margin:6px 0;"><strong>3. كراس التلميذ الدامج (أتعلم على وتيرتي):</strong><br><a href="https://github.io" target="_blank">https://github.io</a></p>
   </div>
   <div class="foot">وثيقة رسمية مرفقة بملف ترشح الأستاذة فاتن المنّاعي • المدرسة الابتدائية عَيْن مْزِيغ – ولاية زغوان</div>
 </div>
